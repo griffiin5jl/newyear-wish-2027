@@ -1544,16 +1544,16 @@
       unsubscribers: [],
       listeners: null,
 
-      // Resolve config injected by host environment (or user-provided JSON when self-hosted)
       getEnvConfig() {
-        try {
-          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-            return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          }
-        } catch (err) {
-          console.warn('Cloud config parse error:', err);
-        }
-        return null;
+        return {
+          apiKey: "AIzaSyDcgmN4B3MwtINrM4SWuDwHpDPVJ35T6X8",
+          authDomain: "newyear-wish-2027.firebaseapp.com",
+          projectId: "newyear-wish-2027",
+          storageBucket: "newyear-wish-2027.firebasestorage.app",
+          messagingSenderId: "1008503837729",
+          appId: "1:1008503837729:web:fa54f98f70db9b03babf60",
+          measurementId: "G-610P5FMP6E"
+        };
       },
 
       async init(roomId, listeners, customConfig = null) {
