@@ -2008,6 +2008,18 @@
         }
       },
 
+      getEnvConfig() {
+        return {
+          apiKey: "AIzaSyDcgmN4B3MwtINrM4SWuDwHpDPVJ35T6X8",
+          authDomain: "newyear-wish-2027.firebaseapp.com",
+          projectId: "newyear-wish-2027",
+          storageBucket: "newyear-wish-2027.firebasestorage.app",
+          messagingSenderId: "1008503837729",
+          appId: "1:1008503837729:web:fa54f98f70db9b03babf60",
+          measurementId: "G-610P5FMP6E"
+        };
+      },
+
       resolveConfig(customConfig = null) {
         if (customConfig && customConfig.apiKey && customConfig.projectId) {
           safeStorageSet('ny2027_firebase_config', customConfig);
@@ -2024,9 +2036,11 @@
         }
         const saved = safeStorageGet('ny2027_firebase_config', null);
         if (saved && saved.apiKey && saved.projectId) return saved;
+
+        const envCfg = this.getEnvConfig();
+        if (envCfg && envCfg.apiKey && envCfg.projectId) return envCfg;
         return null;
       },
-
       wishesCol(room) {
         return collection(this.db, 'artifacts', this.appId, 'public', 'data', `room_${sanitizeRoomCode(room)}_wishes`);
       },
