@@ -3278,8 +3278,10 @@
         const params = new URLSearchParams(window.location.search);
         const urlRoom = params.get('room');
         const urlMode = params.get('mode');
-        if (urlRoom) {
-          this.state.settings.roomCode = sanitizeRoomCode(urlRoom);
+        // ลำดับ: ห้องจากลิงก์ > ห้องล่าสุดที่เคยอยู่ > ห้องเริ่มต้น
+        const startRoom = urlRoom || safeStorageGet('ny2027_last_room');
+        if (startRoom) {
+          this.state.settings.roomCode = sanitizeRoomCode(startRoom);
         }
 
         // Character counter on wish textarea
@@ -3314,12 +3316,25 @@
         this.connectCloud(this.state.settings.roomCode);
       },
 
+      // จำห้องปัจจุบันไว้ เพื่อให้รีเฟรชแล้วยังอยู่ห้องเดิม
+      rememberRoom(room) {
+        safeStorageSet('ny2027_last_room', room);
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('room', room);
+          window.history.replaceState(null, '', url);
+        } catch {
+          // บางหน้าพรีวิวไม่ให้แก้ URL
+        }
+      },
+
       // ---------------------------------------------------------------------
       // CLOUD SYNC BRIDGE (Connects App state & UI to CloudSync)
       // ---------------------------------------------------------------------
       async connectCloud(roomCode, customConfig = null) {
         const room = sanitizeRoomCode(roomCode || this.state.settings.roomCode);
         this.state.settings.roomCode = room;
+        this.rememberRoom(room);
         const badge = document.getElementById('header-room-badge');
         if (badge) badge.textContent = room;
 
@@ -3346,7 +3361,7 @@
             this.state.settings = {
               ...this.state.settings,
               ...remoteSettings,
-              roomCode: room
+              roomCode: CloudSync.roomCode
             };
             if (remoteSettings.drawSuspense && remoteSettings.drawSuspense !== 'fast') {
               this.savedSuspenseMode = remoteSettings.drawSuspense;
@@ -3659,6 +3674,7 @@
         this.closeModal('settings-modal');
 
         if (newRoom !== prevRoom) {
+          this.rememberRoom(newRoom);
           CloudSync.subscribeRoom(newRoom);
           this.updateSyncBadgeUI();
           this.showToast(`สลับไปห้อง ${newRoom} แล้ว`, 'info');
