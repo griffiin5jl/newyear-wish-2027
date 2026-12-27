@@ -615,6 +615,58 @@
       animation: wcUrgentPulse 0.45s ease-in-out infinite;
     }
 
+    /* Deep Talk card, remaining deck chips & reset highlight */
+    .dt-card-box {
+      background:
+        radial-gradient(ellipse 78% 60% at 50% 18%, rgba(212, 175, 55, 0.14) 0%, rgba(42, 12, 22, 0.96) 55%, rgba(22, 6, 12, 0.99) 100%);
+      border: 2px solid rgba(212, 175, 55, 0.56);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 240, 200, 0.12);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
+    }
+    .dt-card-box.dt-card-tense {
+      animation: tenseShake 0.22s ease-in-out infinite;
+      border-color: #F43F5E !important;
+      box-shadow: 0 0 42px rgba(225, 29, 72, 0.42), 0 0 22px rgba(244, 201, 93, 0.36) !important;
+    }
+    .dt-card-box.dt-card-revealed {
+      border-color: #F4C95D !important;
+      box-shadow: 0 0 40px rgba(244, 201, 93, 0.30), 0 16px 40px rgba(0, 0, 0, 0.54) !important;
+    }
+    .dt-card-box.dt-card-done {
+      border-color: rgba(52, 211, 153, 0.72) !important;
+      box-shadow: 0 0 34px rgba(16, 185, 129, 0.24) !important;
+    }
+    .dt-deck-chip {
+      min-width: 52px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #320F1B 0%, #1B070E 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.50);
+      color: #FDE68A;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dt-deck-chip.dt-chip-highlight {
+      transform: scale(1.12);
+      border-color: #FCE79A;
+      background: linear-gradient(135deg, #E11D48 0%, #991B1B 100%);
+      color: #FFF8EB;
+      box-shadow: 0 0 16px rgba(244, 201, 93, 0.52);
+    }
+    @keyframes dtResetGlow {
+      0%, 100% { box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 28px rgba(244, 201, 93, 0.75); transform: scale(1.035); }
+    }
+    .dt-reset-ready {
+      background: linear-gradient(135deg, #F6D87B 0%, #D4AF37 56%, #B0851E 100%) !important;
+      color: #2A070C !important;
+      border: 2px solid #FCE79A !important;
+      animation: dtResetGlow 1.5s ease-in-out infinite;
+    }
+
     /* Hide native summary disclosure marker */
     summary::-webkit-details-marker { display: none; }
   </style>
@@ -659,15 +711,18 @@
 
       <!-- Navigation & Utility Buttons -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <nav class="inline-flex items-center p-1 rounded-full bg-[#240B13] border border-[#D4AF37]/40 gap-1 shadow-inner">
-          <button type="button" id="nav-main" onclick="App.switchView('main')" class="px-3 py-1.5 rounded-full text-xs font-bold transition bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow border border-[#F4C95D]/70 flex items-center gap-1">
+        <nav class="inline-flex flex-wrap items-center justify-center p-1 rounded-2xl sm:rounded-full bg-[#240B13] border border-[#D4AF37]/40 gap-1 shadow-inner">
+          <button type="button" id="nav-main" onclick="App.switchView('main')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow border border-[#F4C95D]/70 flex items-center gap-1 whitespace-nowrap">
             หน้าเวที
           </button>
-          <button type="button" id="nav-submit" onclick="App.switchView('submit')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1">
+          <button type="button" id="nav-submit" onclick="App.switchView('submit')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1 whitespace-nowrap">
             <i class="fa-solid fa-pen-nib text-[10px]"></i><span>เขียนคำอวยพร</span>
           </button>
-          <button type="button" id="nav-penalty" onclick="App.switchView('penalty')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1">
+          <button type="button" id="nav-penalty" onclick="App.switchView('penalty')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1 whitespace-nowrap">
             <i class="fa-solid fa-dice text-[10px] text-[#F4C95D]"></i><span>บทลงโทษ</span>
+          </button>
+          <button type="button" id="nav-deeptalk" onclick="App.switchView('deeptalk')" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1 whitespace-nowrap">
+            <i class="fa-solid fa-comments text-[10px] text-[#F4C95D]"></i><span>Deep Talk</span>
           </button>
         </nav>
 
@@ -880,6 +935,9 @@
             </button>
             <button type="button" onclick="App.switchView('penalty')" class="btn-electric-blue px-4 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5">
               <i class="fa-solid fa-dice text-[#2A070C]"></i><span>หน้าบทลงโทษ</span>
+            </button>
+            <button type="button" onclick="App.switchView('deeptalk')" class="btn-secondary-festive px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-comments text-[#F4C95D]"></i><span>Deep Talk</span>
             </button>
           </div>
         </div>
@@ -1374,6 +1432,142 @@
         <div id="penalty-rules-list" class="px-4 sm:px-5 pb-5 pt-2 space-y-2 border-t border-[#D4AF37]/25"></div>
       </details>
     </div>
+
+    <!-- ─────────────────────────────────────────────────────────────────── -->
+    <!-- VIEW 4: DEEP TALK (20 Questions · Drawn Items Disappear Until Reset) -->
+    <!-- ─────────────────────────────────────────────────────────────────── -->
+    <div id="view-deeptalk" class="hidden max-w-3xl mx-auto space-y-4">
+      <!-- Page Header -->
+      <div class="glass-card rounded-3xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] border-2 border-[#F4C95D] flex items-center justify-center text-[#FDE68A] text-xl shadow-md">
+            <i class="fa-solid fa-comments"></i>
+          </span>
+          <div>
+            <h2 class="title-festive font-display text-xl sm:text-2xl font-extrabold leading-snug py-0.5">
+              Deep Talk คืนข้ามปี
+            </h2>
+            <p class="text-[11px] sm:text-xs text-[#D5B8BC]">
+              สุ่มคำถามเปิดใจ 20 ข้อ · ข้อที่สุ่มได้จะหายไป กด "เริ่มใหม่" เพื่อให้คำถามกลับมาหมด
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="App.switchView('main')" class="btn-secondary-festive px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left text-[#FB7185]"></i><span>กลับหน้าเวที</span>
+        </button>
+      </div>
+
+      <!-- Main Deep Talk Draw Card -->
+      <section class="glass-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-[#F4C95D]/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-[#DC2626]/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col items-center text-center gap-4">
+          <!-- Top status & speed toggle -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="dt-remaining-badge" class="px-3 py-1 rounded-full bg-[#2B0D16] border border-[#F4C95D]/55 text-[#FDE68A] font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-layer-group text-[#F4C95D]"></i>
+                <span>เหลือ 20 / 20 ข้อ</span>
+              </span>
+              <span id="dt-asked-badge" class="px-3 py-1 rounded-full bg-[#19060C] border border-[#D4AF37]/40 text-[#D5B8BC] font-mono font-semibold">
+                สุ่มไปแล้ว 0 ข้อ
+              </span>
+            </div>
+
+            <div class="speed-toggle-wrap" role="group" aria-label="ปรับโหมดความเร็วสุ่มคำถาม Deep Talk">
+              <button id="draw-speed-fast-deeptalk" type="button" onclick="App.setDrawSpeed('fast')" class="speed-pill-btn">
+                <i class="fa-solid fa-bolt mr-1"></i>แบบไว
+              </button>
+              <button id="draw-speed-suspense-deeptalk" type="button" onclick="App.setDrawSpeed('suspense')" class="speed-pill-btn active-suspense">
+                <i class="fa-solid fa-fire mr-1"></i>แบบลุ้น
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress bar showing how many questions remain -->
+          <div class="w-full h-2.5 rounded-full bg-[#15050A] border border-[#D4AF37]/35 overflow-hidden">
+            <div id="dt-progress-bar" class="h-full bg-gradient-to-r from-[#F4C95D] via-[#DC2626] to-[#FB7185] transition-all duration-300" style="width: 100%;"></div>
+          </div>
+
+          <!-- Card Display Stage -->
+          <div id="dt-card-box" class="dt-card-box w-full rounded-3xl px-5 sm:px-8 py-7 sm:py-10 relative overflow-hidden">
+            <div id="dt-accent-bar" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#D4AF37] via-[#FDE68A] to-[#D4AF37]"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+              <span id="dt-num-badge" class="px-3.5 py-1 rounded-full bg-[#3A121D] border border-[#F4C95D]/50 text-[#FDE68A] text-xs font-display font-bold tracking-wide">
+                พร้อมสุ่ม
+              </span>
+              <span id="dt-status-chip" class="px-3 py-1 rounded-full bg-[#240B13] border border-[#D4AF37]/40 text-[#FAF0DC] text-xs font-semibold">
+                กองคำถาม 20 ข้อ
+              </span>
+            </div>
+
+            <div id="dt-icon" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#3D121F] via-[#5C1524] to-[#260911] border-2 border-[#D4AF37] flex items-center justify-center text-4xl sm:text-5xl shadow-lg float-slow">
+              💬
+            </div>
+
+            <h3 id="dt-question-text" class="reveal-message-box font-display font-bold text-xl sm:text-3xl text-[#FAF0DC] leading-relaxed max-w-2xl mx-auto min-h-[76px] flex items-center justify-center">
+              กดปุ่ม "สุ่มคำถาม" เพื่อเปิดประเด็น Deep Talk คืนนี้
+            </h3>
+
+            <p id="dt-hint-text" class="mt-3 text-xs sm:text-sm text-[#D5B8BC] max-w-xl mx-auto">
+              คำถามที่สุ่มได้จะถูกนำออกจากกองทันที ไม่ซ้ำแน่นอนจนกว่าจะกด "เริ่มใหม่"
+            </p>
+
+            <!-- Shuffle Progress Bar -->
+            <div id="dt-progress-wrap" class="hidden mt-5 w-full max-w-sm mx-auto h-2.5 rounded-full bg-[#15050A] overflow-hidden border border-[#D4AF37]/40">
+              <div id="dt-spin-bar" class="h-full bg-gradient-to-r from-[#F4C95D] via-[#DC2626] to-[#FB7185] w-0"></div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="w-full flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button type="button" id="btn-draw-deeptalk" onclick="App.drawDeepTalk()" class="btn-neon-gradient w-full sm:w-auto sm:min-w-[260px] py-3.5 px-8 rounded-full font-display font-extrabold text-lg flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-shuffle text-[#FDE68A]"></i>
+              <span>สุ่มคำถาม Deep Talk</span>
+            </button>
+            <button type="button" id="btn-reset-deeptalk" onclick="App.resetDeepTalk()" class="btn-secondary-festive px-6 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-rotate-left text-[#F4C95D]"></i>
+              <span>เริ่มใหม่</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sealed Remaining Deck Visual (Cards literally disappear when drawn!) -->
+      <section class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-sm sm:text-base text-[#FDE68A] flex items-center gap-2">
+            <i class="fa-solid fa-clone text-[#F4C95D]"></i>
+            <span>กองคำถามที่ยังเหลืออยู่ (ซ่อนข้อความไว้รอลุ้น)</span>
+          </h3>
+          <span class="text-[11px] text-[#D5B8BC]">ข้อที่สุ่มได้จะหายไปจากกองนี้</span>
+        </div>
+
+        <div id="dt-deck-grid" class="flex flex-wrap items-center justify-center sm:justify-start gap-2 min-h-[42px]"></div>
+
+        <div id="dt-deck-empty" class="hidden rounded-2xl border border-dashed border-emerald-400/50 bg-emerald-950/35 px-4 py-5 text-center space-y-2">
+          <div class="text-sm font-display font-bold text-emerald-300">
+            <i class="fa-solid fa-circle-check mr-1"></i>สุ่มคำถามครบทั้ง 20 ข้อแล้ว!
+          </div>
+          <p class="text-xs text-[#D5B8BC]">กดปุ่ม <strong class="text-[#FDE68A]">"เริ่มใหม่"</strong> ด้านบนเพื่อให้คำถามทั้ง 20 ข้อกลับมาทั้งหมด</p>
+        </div>
+      </section>
+
+      <!-- Collapsible Archive of Already Drawn Questions -->
+      <details class="glass-card rounded-3xl overflow-hidden group">
+        <summary class="px-5 py-4 cursor-pointer select-none flex items-center justify-between gap-2 text-sm sm:text-base font-display font-bold text-[#FDE68A] hover:bg-[#3A121D]/60 transition list-none">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-[#F4C95D]"></i>
+            <span>คำถามที่สุ่มไปแล้ว</span>
+            <span id="dt-asked-count-summary" class="px-2 py-0.5 rounded-full bg-[#B91C1C] text-[#FFF8EB] text-[10px] font-extrabold tabular-nums">0</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-[#F4C95D] transition-transform duration-200 group-open:rotate-180"></i>
+        </summary>
+        <div id="dt-asked-list" class="px-4 sm:px-5 pb-5 pt-2 space-y-2 border-t border-[#D4AF37]/25"></div>
+      </details>
+    </div>
   </main>
 
   <!-- ===================================================================== -->
@@ -1615,6 +1809,30 @@
         { id: 13, icon: '👥', title: 'คนฝั่งตรงข้ามซวยคู่', rule: 'คนที่นั่งฝั่งซ้ายและฝั่งขวาของ “คนตรงข้าม” ดื่มคนละ 1 ช็อต หรือ ทาแป้งคนละ 1 จุด', tag: 'ซวยคู่', tone: 'normal' },
         { id: 14, icon: '⏱️', title: 'ต่อคำ 2 พยางค์',       rule: 'คนที่โดนเลือกเพื่อนมา 1 คน ผลัดกันต่อคำโดยเอา 2 พยางค์ท้ายมาขึ้นต้น (เช่น ไอที → ทีเด็ด → เด็ดใบ → ใบไม้ → ไม้ไผ่) ใครตันก่อนโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)', tag: 'ไวพริบ', tone: 'heavy', isWordChain: true },
         { id: 15, icon: '🧠', title: 'จำคำต่อตามหมวด',       rule: 'สุ่มหมวดแล้ว 2 คนผลัดกันทวนคำเดิมพร้อมบวกคำใหม่ทีละคำ (เช่น ส้ม → ส้มแอปเปิ้ล → ส้มแอปเปิ้ลทุเรียน) ใครจำผิดก่อนโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)', tag: 'ความจำ', tone: 'heavy', isMemoryCat: true }
+      ];
+
+      // Exact 20 Deep Talk Questions (drawn cards disappear until Reset is clicked)
+      const DEEP_TALK_QUESTIONS = [
+        { id: 1,  icon: '👀', text: 'เจอกันครั้งแรกคิดยังไงกันบ้าง แล้วตอนนี้ยังเหมือนเดิมไหม' },
+        { id: 2,  icon: '🗓️', text: 'ถ้าแยกย้ายกันไปแล้ว นัดกันยังไงให้มารวมกันได้ครบทุกคน' },
+        { id: 3,  icon: '🤝', text: 'จำได้ไหมว่าตอนไหนที่เริ่มรู้สึกว่าพวกเราสนิทกันจริงๆ แล้ว' },
+        { id: 4,  icon: '🌧️', text: 'เวลาเจอปัญหาหนักๆ ในชีวิต ส่วนใหญ่เลือกที่จะเงียบจัดการเอง หรือทักหาเพื่อนก่อน' },
+        { id: 5,  icon: '🗣️', text: 'มีฉายาหรือคำติดปากของใครในกลุ่มที่ฟังแล้วนึกถึงหน้าทันทีบ้าง' },
+        { id: 6,  icon: '⚖️', text: 'เคยมีเรื่องอะไรที่ลังเลไม่กล้าตัดสินใจ แล้วต้องมาถามความเห็นคนในกลุ่มก่อนไหม' },
+        { id: 7,  icon: '🕰️', text: 'เมื่อก่อนเคยคิดกันไหมว่าโตมาพวกเราจะกลายเป็นแบบนี้' },
+        { id: 8,  icon: '🌱', text: 'เอาจริงๆ ใครในกลุ่มเปลี่ยนไปจากวันแรกเยอะที่สุดในทางที่ดี' },
+        { id: 9,  icon: '🌤️', text: 'เรื่องไหนที่เมื่อก่อนเคยเครียดมาก แต่พอมาเล่ากันวันนี้กลายเป็นเรื่องตลกไปแล้ว' },
+        { id: 10, icon: '😅', text: 'เคยมีเรื่องเข้าใจผิดอะไรกันเอง แล้วมารู้ทีหลังว่าน่ารักหรือตลกดีไหม' },
+        { id: 11, icon: '📞', text: 'เวลามีเรื่องตันๆ ในชีวิต แวบแรกนึกถึงใครในกลุ่มนี้' },
+        { id: 12, icon: '🫂', text: 'เคยมีเหตุการณ์ไหนไหมที่รู้สึกแย่มาก แต่พอได้มานั่งคุยกับคนในกลุ่มแล้วดีขึ้นเลย' },
+        { id: 13, icon: '🧭', text: 'ถ้าเจอเรื่องที่พลาดหรือทำผิดไป ปกติใช้เวลานานไหมกว่าจะยอมรับและเดินต่อได้' },
+        { id: 14, icon: '😂', text: 'นิสัยอะไรของเพื่อนในกลุ่มที่เมื่อก่อนอาจจะยังไม่ชิน แต่ตอนนี้กลายเป็นเรื่องปกติไปแล้ว' },
+        { id: 15, icon: '👑', text: 'ถ้าต้องแจกตำแหน่งประจำกลุ่ม จะให้แต่ละคนเป็นอะไรดี' },
+        { id: 16, icon: '🙈', text: 'เคยเผลอทำอะไรเปิ่นๆ หรือเรื่องน่าอายสุดๆ แล้วไม่เคยเล่าให้ใครในกลุ่มฟังไหม' },
+        { id: 17, icon: '🍀', text: 'เคยมีโมเมนต์ไหนไหมที่รู้สึกว่าโชคดีจังที่มีเพื่อนกลุ่มนี้คอยอยู่ด้วย' },
+        { id: 18, icon: '⏳', text: 'อีก 5 ปีถ้ากลับมาเจอกันอีก คิดว่าพวกเราจะนั่งคุยเรื่องอะไรกันอยู่' },
+        { id: 19, icon: '💛', text: 'ปกติไม่ค่อยได้พูดกัน แต่วันนี้อยากบอกขอบคุณอะไรกันสั้นๆ ไหม' },
+        { id: 20, icon: '✨', text: 'ถ้าให้นิยามกลุ่มเราในคืนนี้แค่คำเดียว จะใช้คำว่าอะไรดี' }
       ];
 
       // ---------------------------------------------------------------------
@@ -3118,6 +3336,13 @@
         wcLastSecShown: 5,
         wcRunning: false,
 
+        // Deep Talk state (20 questions, persisted per room in localStorage)
+        isDrawingDeepTalk: false,
+        dtTimer: null,
+        dtRemainingIds: DEEP_TALK_QUESTIONS.map((q) => q.id),
+        dtAskedHistory: [],
+        dtCurrent: null,
+
         // Cloud UI state
         syncConnected: false,
         syncUserId: null,
@@ -3169,6 +3394,8 @@
           this.startCountdownClock();
           this.renderPenaltyRulesList();
           this.renderCategoryPills();
+          this.loadDeepTalkState();
+          this.renderDeepTalkUI();
           this.updateSpeedToggleUI();
           this.updateStageThemeUI();
           this.updateWordChainUI(5000);
@@ -3176,7 +3403,7 @@
           this.updateQrCode();
           this.renderAll();
 
-          if (urlMode === 'submit' || urlMode === 'penalty') {
+          if (urlMode === 'submit' || urlMode === 'penalty' || urlMode === 'deeptalk') {
             this.switchView(urlMode, true);
           }
 
@@ -3526,15 +3753,16 @@
         switchView(view, skipResize = false) {
           if (view !== 'main') this.cancelActiveRoulette();
           if (view !== 'penalty') this.cancelActivePenaltyAndDice();
+          if (view !== 'deeptalk') this.cancelActiveDeepTalk();
 
           this.currentView = view;
-          ['main', 'submit', 'penalty'].forEach((v) => {
+          ['main', 'submit', 'penalty', 'deeptalk'].forEach((v) => {
             document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== view);
             const nav = document.getElementById(`nav-${v}`);
             if (nav) {
               nav.className = v === view
-                ? 'px-3 py-1.5 rounded-full text-xs font-bold transition bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow border border-[#F4C95D]/70 flex items-center gap-1'
-                : 'px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1';
+                ? 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow border border-[#F4C95D]/70 flex items-center gap-1 whitespace-nowrap'
+                : 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition text-[#F5DEC4] hover:bg-[#FDE68A]/15 flex items-center gap-1 whitespace-nowrap';
             }
           });
           if (!skipResize && view === 'main') {
@@ -3634,10 +3862,13 @@
           if (newRoom !== prevRoom) {
             // Clear old room list immediately so items from the previous room never flash
             this.cancelActiveRoulette();
+            this.cancelActiveDeepTalk();
             this.state.participants = [];
             OrbitFX.syncParticipants([]);
             this.renderAll();
             this.rememberRoom(newRoom);
+            this.loadDeepTalkState();
+            this.renderDeepTalkUI();
             CloudSync.subscribeRoom(newRoom);
             this.updateSyncBadgeUI();
             this.showToast(`สลับไปห้อง ${newRoom} แล้ว`, 'info');
@@ -3757,7 +3988,7 @@
 
         updateSpeedToggleUI() {
           const isDrawFast = (this.state.settings.drawSuspense || 'high') === 'fast';
-          ['main', 'penalty'].forEach((scope) => {
+          ['main', 'penalty', 'deeptalk'].forEach((scope) => {
             const fastBtn = document.getElementById(`draw-speed-fast-${scope}`);
             const suspBtn = document.getElementById(`draw-speed-suspense-${scope}`);
             if (fastBtn) fastBtn.className = `speed-pill-btn ${isDrawFast ? 'active-fast' : ''}`;
@@ -3772,790 +4003,253 @@
         },
 
         // -------------------------------------------------------------------
-        // COUNTDOWN TIMER
+        // DEEP TALK RANDOMIZER (20 Questions · Drawn Items Disappear Until Reset)
         // -------------------------------------------------------------------
-        startCountdownClock() {
-          const tick = () => {
-            const yr = Number(this.state.settings.targetYear) || DEFAULT_TARGET_YEAR;
-            const sub = document.getElementById('countdown-subtitle');
-            const base = document.getElementById('stage-base-text');
-            if (sub) sub.textContent = `HAPPY NEW YEAR ${yr}`;
-            if (base) base.textContent = `HAPPY NEW YEAR ${yr}`;
-
-            const target = new Date(yr, 0, 1, 0, 0, 0).getTime();
-            const diff = Math.max(0, target - Date.now());
-            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, '0'); };
-            set('cd-days', Math.floor(diff / 86400000));
-            set('cd-hours', Math.floor((diff % 86400000) / 3600000));
-            set('cd-mins', Math.floor((diff % 3600000) / 60000));
-            set('cd-secs', Math.floor((diff % 60000) / 1000));
-          };
-          tick();
-          if (this.countdownTimer) clearInterval(this.countdownTimer);
-          this.countdownTimer = setInterval(tick, 1000);
+        deepTalkStorageKey() {
+          return `ny2027_deeptalk_${sanitizeRoomCode(this.state.settings.roomCode)}`;
         },
 
-        // -------------------------------------------------------------------
-        // QR CODE & CLIPBOARD (iframe & iOS Safari safe execCommand)
-        // -------------------------------------------------------------------
-        getSubmitUrl() {
-          const room = sanitizeRoomCode(this.state.settings.roomCode || 'NEWYEAR2027');
-          const custom = normalizeQrBaseUrl(this.state.settings.customQrUrl || '');
-          try {
-            const url = new URL(custom || window.location.href.split('#')[0].split('?')[0]);
-            url.searchParams.set('mode', 'submit');
-            url.searchParams.set('room', room);
-            url.hash = '';
-            return url.href;
-          } catch {
-            const base = window.location.href.split('#')[0].split('?')[0];
-            return `${base}?mode=submit&room=${encodeURIComponent(room)}`;
-          }
-        },
+        loadDeepTalkState() {
+          const validIds = new Set(DEEP_TALK_QUESTIONS.map((q) => q.id));
+          const saved = safeStorageGet(this.deepTalkStorageKey(), null);
+          if (saved && Array.isArray(saved.remainingIds)) {
+            const cleanRemaining = Array.from(new Set(
+              saved.remainingIds.map((n) => Number(n)).filter((n) => validIds.has(n))
+            ));
+            const cleanAskedIds = Array.isArray(saved.askedIds)
+              ? Array.from(new Set(saved.askedIds.map((n) => Number(n)).filter((n) => validIds.has(n) && !cleanRemaining.includes(n))))
+              : [];
 
-        updateQrCode() {
-          const url = this.getSubmitUrl();
-          const preview = document.getElementById('qr-url-preview');
-          if (preview) preview.textContent = url;
-
-          const container = document.getElementById('qr-container');
-          if (!container || typeof QRCode === 'undefined') return;
-          container.innerHTML = '';
-          try {
-            this.qrInstance = new QRCode(container, {
-              text: url,
-              width: 152,
-              height: 152,
-              colorDark: '#26080D',
-              colorLight: '#EFE6D5',
-              correctLevel: QRCode.CorrectLevel.H
+            // Guarantee remaining + asked always equals all 20 unique IDs
+            const accountSet = new Set([...cleanRemaining, ...cleanAskedIds]);
+            DEEP_TALK_QUESTIONS.forEach((q) => {
+              if (!accountSet.has(q.id)) cleanRemaining.push(q.id);
             });
-          } catch {
-            container.innerHTML = '<div class="text-xs text-[#7F1D1D] p-2">ไม่สามารถสร้าง QR ได้</div>';
-          }
-        },
+            cleanRemaining.sort((a, b) => a - b);
 
-        copySubmitUrl() {
-          this.copyText(this.getSubmitUrl(), 'คัดลอกลิงก์ส่งคำอวยพรแล้ว!');
-        },
-
-        copyRoomCode() {
-          const val = sanitizeRoomCode(document.getElementById('setting-room-code')?.value || this.state.settings.roomCode);
-          this.copyText(val, `คัดลอกรหัสห้อง ${val} แล้ว!`);
-        },
-
-        copyText(text, successMsg) {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '-9999px';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            ta.setSelectionRange(0, text.length);
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (ok) {
-              this.showToast(successMsg, 'success');
-              return;
-            }
-          } catch { /* fallback below */ }
-
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(text)
-              .then(() => this.showToast(successMsg, 'success'))
-              .catch(() => this.showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกเองจากช่อง URL', 'warning'));
+            this.dtRemainingIds = cleanRemaining;
+            this.dtAskedHistory = cleanAskedIds
+              .map((id) => DEEP_TALK_QUESTIONS.find((q) => q.id === id))
+              .filter(Boolean);
+            this.dtCurrent = this.dtAskedHistory[0] || null;
           } else {
-            this.showToast('คัดลอกไม่สำเร็จ กรุณาคัดลอกเองจากช่อง URL', 'warning');
+            this.dtRemainingIds = DEEP_TALK_QUESTIONS.map((q) => q.id);
+            this.dtAskedHistory = [];
+            this.dtCurrent = null;
           }
         },
 
-        downloadQrPng() {
-          try {
-            const qrCanvas = document.querySelector('#qr-container canvas');
-            const qrImg = document.querySelector('#qr-container img');
-            const src = qrCanvas ? qrCanvas.toDataURL('image/png') : (qrImg && qrImg.src ? qrImg.src : null);
-            if (!src) {
-              this.showToast('ยังไม่พบภาพ QR Code กรุณารอสักครู่แล้วลองใหม่', 'warning');
-              return;
-            }
-            const a = document.createElement('a');
-            a.href = src;
-            a.download = `qr-newyear-${sanitizeRoomCode(this.state.settings.roomCode)}.png`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            this.showToast('ดาวน์โหลดภาพ QR Code แล้ว', 'success');
-          } catch {
-            this.showToast('เบราว์เซอร์นี้ไม่อนุญาตดาวน์โหลดอัตโนมัติ ลองแคปหน้าจอ QR ได้เลยครับ', 'warning');
-          }
-        },
-
-        // -------------------------------------------------------------------
-        // WISH SUBMISSION (Required photo + Cloud failure safety)
-        // -------------------------------------------------------------------
-        async handleWishSubmit(e) {
-          e.preventDefault();
-          const nameEl = document.getElementById('input-wish-name');
-          const msgEl = document.getElementById('input-wish-message');
-          const errPhoto = document.getElementById('photo-error-msg');
-          const zone = document.getElementById('photo-dropzone');
-          const btn = document.getElementById('btn-submit-wish');
-
-          if (!this.uploadedPhotoDataUrl) {
-            if (errPhoto) errPhoto.classList.remove('hidden');
-            if (zone) {
-              zone.classList.remove('photo-error');
-              void zone.offsetWidth;
-              zone.classList.add('photo-error');
-              zone.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            this.showToast('กรุณาอัปโหลดรูปภาพประจำตัวก่อนส่งคำอวยพรครับ', 'warning');
-            return;
-          }
-
-          const name = (nameEl?.value || '').trim();
-          const message = (msgEl?.value || '').trim();
-
-          if (!name || !message) {
-            this.showToast('กรุณากรอกชื่อและคำอวยพรให้ครบครับ', 'warning');
-            return;
-          }
-
-          if (btn) btn.disabled = true;
-          const item = {
-            id: generateId(),
-            name,
-            message,
-            avatar: this.uploadedPhotoDataUrl,
-            opened: false,
-            openedOrder: null,
-            createdAt: Date.now()
-          };
-
-          try {
-            const savedCloud = await CloudSync.addWish(item);
-            if (!savedCloud) {
-              if (!this.state.participants.some((p) => p.id === item.id)) {
-                this.state.participants.push(item);
-              }
-              OrbitFX.syncParticipants(this.state.participants);
-              this.renderAll();
-            }
-
-            document.getElementById('wish-submit-form')?.classList.add('hidden');
-            document.getElementById('wish-submit-success')?.classList.remove('hidden');
-            SoundEngine.ensureReady().then((ok) => { if (ok) SoundEngine.playBoxPop(); });
-
-            if (CloudSync.connected && !savedCloud) {
-              this.showToast('บันทึกไว้ในเครื่องนี้แล้ว (ซิงก์คลาวด์สะดุดชั่วคราว)', 'warning');
-            } else {
-              this.showToast('ส่งคำอวยพรเข้าซองลับเรียบร้อย!', 'success');
-            }
-          } catch (err) {
-            console.error(err);
-            this.showToast('เกิดข้อผิดพลาดในการบันทึก ลองกดส่งใหม่อีกครั้ง', 'warning');
-          } finally {
-            if (btn) btn.disabled = false;
-          }
-        },
-
-        resetSubmitForm() {
-          const form = document.getElementById('wish-submit-form');
-          const ok = document.getElementById('wish-submit-success');
-          if (form) { form.reset(); form.classList.remove('hidden'); }
-          if (ok) ok.classList.add('hidden');
-          this.clearUploadedPhoto();
-          const c = document.getElementById('wish-char-count');
-          if (c) c.textContent = '0';
-        },
-
-        // -------------------------------------------------------------------
-        // RENDERING
-        // -------------------------------------------------------------------
-        handleSearch(val) {
-          this.searchQuery = String(val || '').trim().toLowerCase();
-          this.renderParticipantsList();
-        },
-
-        setFilter(mode) {
-          this.filterMode = mode;
-          ['all', 'waiting', 'opened'].forEach((m) => {
-            const btn = document.getElementById(`filter-${m}`);
-            if (!btn) return;
-            btn.className = m === mode
-              ? 'py-1.5 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow-sm transition'
-              : 'py-1.5 rounded-lg text-[#E2C6CA] hover:bg-[#FDE68A]/10 transition';
+        saveDeepTalkState() {
+          safeStorageSet(this.deepTalkStorageKey(), {
+            remainingIds: this.dtRemainingIds,
+            askedIds: this.dtAskedHistory.map((q) => q.id),
+            updatedAt: Date.now()
           });
-          this.renderParticipantsList();
         },
 
-        renderAll() {
-          const list = this.state.participants || [];
-          const total = list.length;
-          const openedList = list.filter((p) => p.opened);
-          const opened = openedList.length;
-          const waiting = total - opened;
-          const pct = total > 0 ? Math.round((opened / total) * 100) : 0;
+        cancelActiveDeepTalk() {
+          if (this.dtTimer) {
+            clearTimeout(this.dtTimer);
+            this.dtTimer = null;
+          }
+          if (!this.isDrawingDeepTalk) return;
+          this.isDrawingDeepTalk = false;
+          document.getElementById('dt-card-box')?.classList.remove('dt-card-tense');
+          document.getElementById('dt-progress-wrap')?.classList.add('hidden');
+          this.renderDeepTalkUI();
+        },
 
-          const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-          setText('header-event-title', this.state.settings.eventTitle || 'NEW YEAR COUNTDOWN 2027');
-          setText('header-room-badge', sanitizeRoomCode(this.state.settings.roomCode));
-          setText('stat-total-inline', total);
-          setText('stat-waiting-inline', waiting);
-          setText('stat-waiting', waiting);
-          setText('stat-opened', opened);
-          setText('btn-opened-badge', opened);
-          setText('stat-progress-text', `${opened} / ${total}`);
-          setText('stat-progress-pct', `${pct}%`);
+        applyDeepTalkCardVisual(q, opts = {}) {
+          const box = document.getElementById('dt-card-box');
+          const numBadge = document.getElementById('dt-num-badge');
+          const statusChip = document.getElementById('dt-status-chip');
+          const iconEl = document.getElementById('dt-icon');
+          const textEl = document.getElementById('dt-question-text');
+          const hintEl = document.getElementById('dt-hint-text');
+          if (!box) return;
 
-          const bar = document.getElementById('stat-progress-bar');
-          if (bar) bar.style.width = `${pct}%`;
+          box.classList.remove('dt-card-revealed', 'dt-card-done');
 
-          const badge = document.getElementById('repeat-rule-badge');
-          if (badge) {
-            badge.innerHTML = this.state.settings.noRepeat !== false
-              ? '<i class="fa-solid fa-shield-halved text-[#F4C95D]"></i><span>ไม่สุ่มซ้ำ</span>'
-              : '<i class="fa-solid fa-repeat text-[#FB7185]"></i><span>สุ่มซ้ำได้</span>';
+          if (!q) {
+            if (numBadge) numBadge.textContent = 'พร้อมสุ่ม';
+            if (statusChip) statusChip.textContent = `กองคำถาม ${this.dtRemainingIds.length} ข้อ`;
+            if (iconEl) iconEl.textContent = '💬';
+            if (textEl) textEl.textContent = 'กดปุ่ม "สุ่มคำถาม" เพื่อเปิดประเด็น Deep Talk คืนนี้';
+            if (hintEl) hintEl.textContent = 'คำถามที่สุ่มได้จะถูกนำออกจากกองทันที ไม่ซ้ำแน่นอนจนกว่าจะกด "เริ่มใหม่"';
+            return;
           }
 
-          const latestCard = document.getElementById('latest-opened-card');
-          if (latestCard) {
-            const latest = openedList.slice().sort((a, b) => (b.openedOrder || 0) - (a.openedOrder || 0))[0];
-            if (latest) {
-              latestCard.className = 'rounded-2xl bg-[#270B14] border border-[#D4AF37]/45 p-3 text-left flex items-start gap-2.5 shadow-sm';
-              latestCard.innerHTML = `
-                <span class="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#19060C] border-2 border-[#F4C95D] flex items-center justify-center text-base">${renderAvatarInner(latest.avatar, latest.name)}</span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="font-display font-bold text-xs text-[#FDE68A] truncate">${escapeHtml(latest.name)}</span>
-                    <span class="text-[10px] font-mono font-bold text-[#FB7185]">#${latest.openedOrder || opened}</span>
-                  </div>
-                  <p class="reveal-message-box text-[11px] text-[#E6CCD0] mt-0.5 line-clamp-2 leading-relaxed">${escapeHtml(latest.message)}</p>
-                </div>
-              `;
+          if (opts.final) {
+            box.classList.add(this.dtRemainingIds.length === 0 ? 'dt-card-done' : 'dt-card-revealed');
+          }
+
+          if (numBadge) numBadge.textContent = opts.spinning ? `กำลังสุ่ม... #${q.id}` : `ข้อที่ ${q.id} / ${DEEP_TALK_QUESTIONS.length}`;
+          if (statusChip) {
+            if (opts.spinning) {
+              statusChip.textContent = `กำลังลุ้นจาก ${this.dtRemainingIds.length} ข้อที่เหลือ`;
+            } else if (this.dtRemainingIds.length === 0) {
+              statusChip.textContent = 'ใบสุดท้ายครบ 20 ข้อแล้ว!';
             } else {
-              latestCard.className = 'rounded-2xl bg-[#19060C] border border-dashed border-[#D4AF37]/40 p-3 text-[11px] text-[#D5B8BC] text-center';
-              latestCard.textContent = 'ยังไม่มีคำอวยพรที่เปิด — กด "สุ่มเปิดคำอวยพร" ได้เลย';
+              statusChip.textContent = `นำออกจากกองแล้ว (เหลือ ${this.dtRemainingIds.length} ข้อ)`;
+            }
+          }
+          if (iconEl) iconEl.textContent = q.icon || '💬';
+          if (textEl) {
+            textEl.textContent = opts.hideText ? 'กำลังเลือกคำถามจากกองที่เหลือ...' : q.text;
+            if (opts.pop) {
+              textEl.classList.remove('roulette-step-pop');
+              void textEl.offsetWidth;
+              textEl.classList.add('roulette-step-pop');
+            }
+          }
+          if (hintEl) {
+            if (opts.spinning) {
+              hintEl.textContent = 'เตรียมใจคุยกันแบบเปิดอกคืนนี้เลย...';
+            } else if (this.dtRemainingIds.length === 0) {
+              hintEl.textContent = 'ครบทั้ง 20 ข้อแล้ว! กดปุ่ม "เริ่มใหม่" เพื่อให้คำถามกลับมาทั้งหมด';
+            } else {
+              hintEl.textContent = `ข้อ ${q.id} หายออกจากกองแล้ว กดสุ่มต่อได้เลย (เหลืออีก ${this.dtRemainingIds.length} ข้อ)`;
+            }
+          }
+        },
+
+        renderDeepTalkUI(highlightDeckId = null) {
+          const total = DEEP_TALK_QUESTIONS.length;
+          const remainingCount = this.dtRemainingIds.length;
+          const askedCount = total - remainingCount;
+          const remPct = Math.round((remainingCount / total) * 100);
+
+          const remBadge = document.getElementById('dt-remaining-badge');
+          const askedBadge = document.getElementById('dt-asked-badge');
+          const progBar = document.getElementById('dt-progress-bar');
+          const drawBtn = document.getElementById('btn-draw-deeptalk');
+          const resetBtn = document.getElementById('btn-reset-deeptalk');
+          const deckGrid = document.getElementById('dt-deck-grid');
+          const deckEmpty = document.getElementById('dt-deck-empty');
+          const askedCountSummary = document.getElementById('dt-asked-count-summary');
+          const askedList = document.getElementById('dt-asked-list');
+
+          if (remBadge) {
+            remBadge.innerHTML = `<i class="fa-solid fa-layer-group text-[#F4C95D]"></i><span>เหลือ ${remainingCount} / ${total} ข้อ</span>`;
+          }
+          if (askedBadge) askedBadge.textContent = `สุ่มไปแล้ว ${askedCount} ข้อ`;
+          if (progBar) progBar.style.width = `${remPct}%`;
+          if (askedCountSummary) askedCountSummary.textContent = String(askedCount);
+
+          if (!this.isDrawingDeepTalk) {
+            if (drawBtn) {
+              drawBtn.disabled = remainingCount === 0;
+              drawBtn.innerHTML = remainingCount === 0
+                ? '<i class="fa-solid fa-circle-check text-[#FDE68A]"></i><span>สุ่มครบทั้ง 20 ข้อแล้ว</span>'
+                : '<i class="fa-solid fa-shuffle text-[#FDE68A]"></i><span>สุ่มคำถาม Deep Talk</span>';
+            }
+            if (resetBtn) {
+              resetBtn.classList.toggle('dt-reset-ready', remainingCount === 0);
+            }
+            this.applyDeepTalkCardVisual(this.dtCurrent, { final: Boolean(this.dtCurrent) });
+          }
+
+          if (deckGrid && deckEmpty) {
+            if (remainingCount === 0) {
+              deckGrid.innerHTML = '';
+              deckGrid.classList.add('hidden');
+              deckEmpty.classList.remove('hidden');
+            } else {
+              deckGrid.classList.remove('hidden');
+              deckEmpty.classList.add('hidden');
+              deckGrid.innerHTML = this.dtRemainingIds.map((id) => `
+                <span class="dt-deck-chip ${highlightDeckId === id ? 'dt-chip-highlight' : ''}">
+                  <span class="opacity-70 text-[10px]">#</span>${id}
+                </span>
+              `).join('');
             }
           }
 
-          const drawBtn = document.getElementById('btn-draw');
-          if (drawBtn && !this.isDrawing) {
-            const eligibleCount = this.state.settings.noRepeat !== false ? waiting : total;
-            drawBtn.disabled = eligibleCount === 0;
-          }
-
-          this.updateOrbitToggleBtn();
-          this.renderParticipantsList();
-        },
-
-        renderParticipantsList() {
-          const container = document.getElementById('participants-list');
-          if (!container) return;
-
-          const filtered = (this.state.participants || []).filter((p) => {
-            if (this.filterMode === 'waiting' && p.opened) return false;
-            if (this.filterMode === 'opened' && !p.opened) return false;
-            if (this.searchQuery && !String(p.name || '').toLowerCase().includes(this.searchQuery)) return false;
-            return true;
-          });
-
-          if (filtered.length === 0) {
-            container.innerHTML = `
-              <div class="rounded-2xl border border-dashed border-[#D4AF37]/40 bg-[#19060C]/80 py-8 px-4 text-center text-xs text-[#D5B8BC]">
-                ${(this.state.participants || []).length === 0
-                  ? 'ยังไม่มีใครส่งคำอวยพร<br/>ให้เพื่อนสแกน QR หรือกด "ส่งคำอวยพร" ได้เลย!'
-                  : 'ไม่พบรายชื่อในหมวดนี้'}
-              </div>
-            `;
-            return;
-          }
-
-          container.innerHTML = filtered.map((p) => `
-            <div class="rounded-2xl px-3 py-2.5 flex items-center gap-2.5 border transition shadow-sm ${p.opened ? 'bg-[#17060B] border-[#D4AF37]/25 opacity-80' : 'bg-[#280B14] border-[#D4AF37]/45 hover:border-[#F4C95D]'}">
-              <span class="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#19060C] border-2 ${p.opened ? 'border-[#D4AF37]/40 grayscale-[30%]' : 'border-[#F4C95D]'} flex items-center justify-center text-lg shadow-sm">
-                ${renderAvatarInner(p.avatar, p.name)}
-              </span>
-              <div class="min-w-0 flex-1">
-                <div class="font-display font-bold text-sm text-[#FAF0DC] truncate">${escapeHtml(p.name)}</div>
-                <div class="text-[11px] font-medium ${p.opened ? 'text-[#FDE68A]' : 'text-[#D5B8BC]'} truncate">
-                  ${p.opened ? `เปิดอ่านแล้ว (#${p.openedOrder || '-'})` : '🔒 ซ่อนคำอวยพรไว้'}
-                </div>
-              </div>
-              ${p.opened
-                ? `<button type="button" data-action="reopen" data-id="${safeAttrId(p.id)}" class="px-2.5 py-1 rounded-full bg-[#3D1420] hover:bg-[#521A2B] border border-[#F4C95D]/50 text-[#FDE68A] text-[10px] font-bold shrink-0">อ่านอีก</button>`
-                : `<span class="px-2.5 py-1 rounded-full bg-[#B91C1C] text-[#FFF8EB] text-[10px] font-bold shrink-0 shadow-sm">รอเปิด</span>`
-              }
-            </div>
-          `).join('');
-        },
-
-        renderOpenedArchive() {
-          const box = document.getElementById('opened-archive-list');
-          if (!box) return;
-          const opened = (this.state.participants || [])
-            .filter((p) => p.opened)
-            .sort((a, b) => (a.openedOrder || 0) - (b.openedOrder || 0));
-
-          if (opened.length === 0) {
-            box.innerHTML = '<div class="py-12 text-center text-sm text-[#D5B8BC]">ยังไม่มีคำอวยพรที่ถูกเปิดอ่าน</div>';
-            return;
-          }
-
-          box.innerHTML = opened.map((p) => `
-            <div class="rounded-2xl bg-[#260B14] border border-[#D4AF37]/40 p-4 flex items-start gap-3 shadow-sm">
-              <span class="w-12 h-12 rounded-full overflow-hidden shrink-0 bg-[#19060C] border-2 border-[#F4C95D] flex items-center justify-center text-2xl">${renderAvatarInner(p.avatar, p.name)}</span>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-display font-bold text-base text-[#FDE68A] truncate">${escapeHtml(p.name)}</h4>
-                  <span class="px-2 py-0.5 rounded-full bg-[#3A121D] border border-[#FB7185]/40 text-[#FB7185] font-mono text-[10px] font-bold">#${p.openedOrder || '-'}</span>
-                </div>
-                <p class="reveal-message-box mt-1.5 text-sm text-[#FAF0DC] whitespace-pre-line leading-relaxed">${escapeHtml(p.message)}</p>
-              </div>
-            </div>
-          `).join('');
-        },
-
-        toggleHostRevealText() {
-          this.hostRevealText = !this.hostRevealText;
-          const btn = document.getElementById('btn-host-reveal-toggle');
-          if (btn) {
-            btn.innerHTML = this.hostRevealText
-              ? '<i class="fa-solid fa-eye-slash"></i><span>ซ่อนข้อความที่ยังไม่เปิด</span>'
-              : '<i class="fa-solid fa-eye"></i><span>แสดงข้อความที่ยังไม่เปิด</span>';
-          }
-          this.renderManageList();
-        },
-
-        renderManageList() {
-          const box = document.getElementById('manage-list');
-          if (!box) return;
-          const list = this.state.participants || [];
-          if (list.length === 0) {
-            box.innerHTML = '<div class="py-12 text-center text-sm text-[#D5B8BC]">ยังไม่มีรายชื่อในห้องนี้</div>';
-            return;
-          }
-
-          box.innerHTML = list.map((p) => {
-            const canShow = p.opened || this.hostRevealText;
-            return `
-              <div class="rounded-2xl bg-[#260B14] border border-[#D4AF37]/40 p-3 flex items-start gap-3 shadow-sm">
-                <span class="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-[#19060C] border-2 border-[#F4C95D] flex items-center justify-center text-xl">${renderAvatarInner(p.avatar, p.name)}</span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-display font-bold text-sm text-[#FAF0DC] truncate">${escapeHtml(p.name)}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.opened ? 'bg-[#F4C95D] text-[#2A070C]' : 'bg-[#B91C1C] text-[#FFF8EB]'}">
-                      ${p.opened ? `เปิดแล้ว #${p.openedOrder || '-'}` : 'รอเปิด'}
-                    </span>
+          if (askedList) {
+            if (this.dtAskedHistory.length === 0) {
+              askedList.innerHTML = '<div class="py-6 text-center text-xs text-[#D5B8BC]">ยังไม่ได้สุ่มคำถาม — กด "สุ่มคำถาม Deep Talk" ด้านบนได้เลย</div>';
+            } else {
+              askedList.innerHTML = this.dtAskedHistory.map((q, idx) => `
+                <div class="rounded-2xl bg-[#1A070D] border ${idx === 0 ? 'border-[#F4C95D]/70' : 'border-[#D4AF37]/30'} p-3 flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-xl shrink-0 bg-[#3A121D] border border-[#D4AF37]/45 text-[#FDE68A] font-display font-bold text-xs flex items-center justify-center">
+                    ${q.id}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-base leading-none">${q.icon}</span>
+                      <span class="text-[11px] font-bold text-[#F4C95D]">${idx === 0 ? 'สุ่มล่าสุด' : `รอบที่ ${this.dtAskedHistory.length - idx}`}</span>
+                    </div>
+                    <p class="reveal-message-box text-xs sm:text-sm text-[#FAF0DC] mt-1 leading-relaxed">${escapeHtml(q.text)}</p>
                   </div>
-                  <p class="reveal-message-box text-xs mt-1 ${canShow ? 'text-[#E6CCD0]' : 'text-[#A38488] italic'}">
-                    ${canShow ? escapeHtml(p.message) : '🔒 ซ่อนคำอวยพรไว้ (กด "แสดงข้อความ" ด้านบนถ้าจำเป็น)'}
-                  </p>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-action="toggle-opened" data-id="${safeAttrId(p.id)}" class="px-2.5 py-1.5 rounded-lg bg-[#3A121D] hover:bg-[#521A2B] border border-[#D4AF37]/45 text-[10px] font-bold text-[#FDE68A]" title="สลับสถานะเปิด/รอเปิด">
-                    ${p.opened ? 'ตั้งเป็นรอเปิด' : 'ตั้งเป็นเปิดแล้ว'}
-                  </button>
-                  <button type="button" data-action="delete" data-id="${safeAttrId(p.id)}" class="w-8 h-8 rounded-lg bg-rose-900/70 hover:bg-rose-700 text-rose-100 flex items-center justify-center" title="ลบรายการนี้">
-                    <i class="fa-solid fa-trash text-xs"></i>
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join('');
-        },
-
-        async toggleWishOpened(id) {
-          const target = (this.state.participants || []).find((p) => p.id === id);
-          if (!target) return;
-          const nextOpened = !target.opened;
-          const nextOrder = nextOpened ? this.getNextOpenedOrder() : null;
-          const savedCloud = await CloudSync.updateWish(id, { opened: nextOpened, openedOrder: nextOrder });
-          if (!savedCloud) {
-            target.opened = nextOpened;
-            target.openedOrder = nextOrder;
-            OrbitFX.syncParticipants(this.state.participants);
-            this.renderAll();
-            this.renderManageList();
+              `).join('');
+            }
           }
         },
 
-        async deleteWish(id) {
-          const savedCloud = await CloudSync.deleteWish(id);
-          if (!savedCloud) {
-            this.state.participants = this.state.participants.filter((p) => p.id !== id);
-            OrbitFX.syncParticipants(this.state.participants);
-            this.renderAll();
-            this.renderManageList();
-          }
-          this.showToast('ลบรายชื่อเรียบร้อย', 'info');
-        },
-
-        async resetAllOpenedStatus() {
-          const opened = (this.state.participants || []).filter((p) => p.opened);
-          if (opened.length === 0) {
-            this.showToast('ทุกรายการอยู่ในสถานะรอเปิดอยู่แล้ว', 'info');
-            return;
-          }
-          await Promise.allSettled(
-            opened.map((p) => {
-              p.opened = false;
-              p.openedOrder = null;
-              return CloudSync.updateWish(p.id, { opened: false, openedOrder: null });
-            })
-          );
-          OrbitFX.syncParticipants(this.state.participants);
-          this.renderAll();
-          this.renderManageList();
-          this.showToast('รีเซ็ตสถานะทุกรายการเป็น "รอเปิด" แล้ว', 'success');
-        },
-
-        async requestClearAll() {
-          const btn = document.getElementById('btn-clear-all-confirm');
-          if (!this.clearAllArmed) {
-            this.clearAllArmed = true;
-            if (btn) btn.textContent = 'กดอีกครั้งเพื่อยืนยันลบทั้งหมด';
-            if (this.clearAllTimer) clearTimeout(this.clearAllTimer);
-            this.clearAllTimer = setTimeout(() => this.resetClearAllArm(), 4000);
-            return;
-          }
-          if (this.clearAllTimer) {
-            clearTimeout(this.clearAllTimer);
-            this.clearAllTimer = null;
-          }
-          this.clearAllArmed = false;
-          if (btn) { btn.textContent = 'กำลังลบ...'; btn.disabled = true; }
-
-          const copy = [...(this.state.participants || [])];
-          await Promise.allSettled(copy.map((p) => CloudSync.deleteWish(p.id)));
-          this.state.participants = [];
-          OrbitFX.syncParticipants([]);
-          this.renderAll();
-          this.renderManageList();
-          this.resetClearAllArm();
-          this.showToast('ลบรายชื่อทั้งหมดในห้องนี้แล้ว', 'success');
-        },
-
-        // -------------------------------------------------------------------
-        // WISH ROULETTE DRAW
-        // -------------------------------------------------------------------
-        startDraw() {
-          if (this.isDrawing) return;
-          const list = this.state.participants || [];
-          const pool = this.state.settings.noRepeat !== false ? list.filter((p) => !p.opened) : list;
-          if (pool.length === 0) {
-            this.showToast(
-              list.length === 0 ? 'ยังไม่มีใครส่งคำอวยพรครับ' : 'เปิดครบทุกซองแล้ว! กดรีเซ็ตใน "จัดการรายชื่อ" เพื่อเล่นใหม่',
-              'warning'
-            );
+        drawDeepTalk() {
+          if (this.isDrawingDeepTalk) return;
+          if (this.dtRemainingIds.length === 0) {
+            this.showToast('สุ่มครบทั้ง 20 ข้อแล้ว! กดปุ่ม "เริ่มใหม่" เพื่อให้คำถามกลับมาทั้งหมดครับ', 'warning');
             return;
           }
 
-          if (this.currentView !== 'main') this.switchView('main');
-          this.isDrawing = true;
-          if (this.rouletteTimer) clearTimeout(this.rouletteTimer);
+          this.isDrawingDeepTalk = true;
+          if (this.dtTimer) clearTimeout(this.dtTimer);
 
-          const drawBtn = document.getElementById('btn-draw');
-          const statusPill = document.getElementById('stage-status-pill');
-          const halo = document.getElementById('stage-halo');
-          const overlay = document.getElementById('roulette-overlay');
-          const rCard = document.getElementById('roulette-card');
-          const rLabel = document.getElementById('roulette-label');
-          const rIcon = document.getElementById('roulette-icon');
-          const rAvatar = document.getElementById('roulette-avatar');
-          const rName = document.getElementById('roulette-name');
-          const rDept = document.getElementById('roulette-dept');
-          const rBar = document.getElementById('roulette-progress-bar');
+          const pool = this.dtRemainingIds
+            .map((id) => DEEP_TALK_QUESTIONS.find((q) => q.id === id))
+            .filter(Boolean);
+          const winner = pool[secureRandomInt(pool.length)];
+
+          const drawBtn = document.getElementById('btn-draw-deeptalk');
+          const box = document.getElementById('dt-card-box');
+          const progWrap = document.getElementById('dt-progress-wrap');
+          const spinBar = document.getElementById('dt-spin-bar');
 
           if (drawBtn) drawBtn.disabled = true;
-          if (halo) halo.classList.add('drawing-active');
-          if (overlay) overlay.classList.remove('hidden');
-          if (rCard) rCard.className = 'roulette-card w-full max-w-sm rounded-3xl border-2 border-[#D4AF37] px-6 py-6 text-center space-y-3 transition-transform duration-150 shadow-2xl';
-          if (rIcon) rIcon.className = 'fa-solid fa-spinner fa-spin text-[#FB7185]';
-          if (rLabel) rLabel.textContent = 'กำลังสุ่มชื่อผู้โชคดี...';
-          if (rDept) rDept.textContent = 'คำอวยพรยังซ่อนอยู่ เตรียมลุ้น!';
-          if (rBar) rBar.style.width = '0%';
-          ThreeScene.drawBoost = true;
-
-          SoundEngine.ensureReady();
-
-          const baseStatusClass = 'text-[10px] sm:text-[11px] font-bold text-[#FFF8EB] bg-[#7F1D1D]/90 px-3 py-1 rounded-full border border-[#F4C95D]/70 shadow shrink-0 whitespace-nowrap';
-          const winner = pool[secureRandomInt(pool.length)];
-          const mode = this.state.settings.drawSuspense || 'high';
-          const schedule = buildSuspenseSchedule(mode, 1.0);
-          const totalSteps = schedule.length;
-          const notes = ['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5'];
-
-          const updateCardFace = (candidate, pop = false) => {
-            if (rAvatar) rAvatar.innerHTML = renderAvatarInner(candidate.avatar, candidate.name);
-            if (rName) {
-              rName.textContent = candidate.name;
-              if (pop) {
-                rName.classList.remove('roulette-step-pop');
-                void rName.offsetWidth;
-                rName.classList.add('roulette-step-pop');
-              }
-            }
-          };
-
-          const finishOnWinner = () => {
-            updateCardFace(winner, true);
-            if (rBar) rBar.style.width = '100%';
-            if (rIcon) rIcon.className = 'fa-solid fa-crown text-[#FDE047]';
-            if (rLabel) rLabel.textContent = 'ได้ผู้โชคดีแล้ว!';
-            if (rDept) rDept.textContent = 'เตรียมเปิดซองคำอวยพรลับกันเลย!';
-            if (rCard) rCard.className = 'roulette-card roulette-card-winner w-full max-w-sm rounded-3xl border-2 border-[#F4C95D] px-6 py-6 text-center space-y-3 transition-transform duration-150 shadow-2xl scale-105';
-            if (statusPill) {
-              statusPill.textContent = `ได้แล้ว! ${winner.name}`;
-              statusPill.className = 'text-[10px] sm:text-[11px] font-extrabold text-[#2A070C] bg-[#F4C95D] px-3 py-1 rounded-full border border-[#FCE79A] shadow-md shrink-0 whitespace-nowrap';
-            }
-            SoundEngine.playBoxPop();
-            const holdMs = mode === 'fast' ? 500 : (mode === 'extreme' ? 1500 : 1150);
-            this.rouletteTimer = setTimeout(() => {
-              if (overlay) overlay.classList.add('hidden');
-              if (halo) halo.classList.remove('drawing-active');
-              if (statusPill) {
-                statusPill.textContent = 'พร้อมสุ่มคำอวยพร';
-                statusPill.className = baseStatusClass;
-              }
-              ThreeScene.drawBoost = false;
-              this.finalizeDraw(winner);
-            }, holdMs);
-          };
-
-          let lastId = null;
-          let step = 0;
-
-          const runStep = () => {
-            if (step >= totalSteps) {
-              finishOnWinner();
-              return;
-            }
-            const progress = (step + 1) / totalSteps;
-            const remaining = totalSteps - step;
-            const delay = schedule[step];
-
-            const candidate = remaining === 1 && pool.length > 1
-              ? pickDistinctItem(pool, [winner.id, lastId])
-              : (pool.length > 1 ? pickDistinctItem(pool, [lastId]) : pool[0]);
-            lastId = candidate.id;
-            updateCardFace(candidate, remaining <= 8);
-
-            if (rBar) rBar.style.width = `${Math.round(progress * 96)}%`;
-
-            if (progress >= 0.72 && mode !== 'fast') {
-              if (rLabel) rLabel.textContent = remaining <= 3 ? 'จะหยุดที่ใครกันนะ...!' : 'ใกล้หยุดแล้ว!! ลุ้นสุดๆ...';
-              if (rCard) rCard.className = 'roulette-card roulette-card-tense w-full max-w-sm rounded-3xl border-2 px-6 py-6 text-center space-y-3 transition-transform duration-150 shadow-2xl';
-              if (statusPill) statusPill.textContent = remaining <= 2 ? 'หัวใจเต้นตึกตัก...' : 'ใกล้หยุดแล้ว!';
-              if (remaining <= 5) SoundEngine.playHeartbeat();
-              else SoundEngine.playTick(notes[(step + 3) % notes.length]);
-            } else {
-              if (statusPill) statusPill.textContent = 'กำลังสุ่มชื่อ...';
-              SoundEngine.playTick(notes[step % notes.length]);
-            }
-
-            step += 1;
-            this.rouletteTimer = setTimeout(runStep, delay);
-          };
-
-          runStep();
-        },
-
-        async finalizeDraw(winner) {
-          if (!winner) {
-            this.isDrawing = false;
-            this.renderAll();
-            return;
-          }
-          const order = this.getNextOpenedOrder();
-          winner.opened = true;
-          winner.openedOrder = order;
-          this.currentReveal = winner;
-
-          await CloudSync.updateWish(winner.id, { opened: true, openedOrder: order });
-
-          OrbitFX.syncParticipants(this.state.participants);
-          this.isDrawing = false;
-          this.renderAll();
-          this.showGiftRevealModal(winner, order);
-
-          ConfettiFX.burst(72);
-          ThreeScene.spawn3DFirework();
-          setTimeout(() => ThreeScene.spawn3DFirework(), 260);
-          SoundEngine.playWinnerFanfare();
-        },
-
-        reopenWish(id) {
-          const found = (this.state.participants || []).find((p) => p.id === id);
-          if (!found) return;
-          this.showGiftRevealModal(found, found.openedOrder || 1);
-        },
-
-        showGiftRevealModal(item, orderNum) {
-          const av = document.getElementById('reveal-avatar');
-          const nm = document.getElementById('reveal-name');
-          const msg = document.getElementById('reveal-message');
-          const ord = document.getElementById('reveal-order-badge');
-          if (av) av.innerHTML = renderAvatarInner(item.avatar, item.name);
-          if (nm) nm.textContent = item.name;
-          if (msg) msg.textContent = item.message;
-          if (ord) ord.textContent = `#${orderNum}`;
-          this.openModal('gift-reveal-overlay');
-
-          if (typeof gsap !== 'undefined') {
-            gsap.fromTo(
-              '#gift-reveal-card',
-              { scale: 0.84, opacity: 0, y: 24 },
-              { scale: 1, opacity: 1, y: 0, duration: 0.42, ease: 'back.out(1.6)' }
-            );
-          }
-        },
-
-        // -------------------------------------------------------------------
-        // PARTY PENALTY RANDOMIZER (EXACT 15 PENALTIES + #14 Timer + #15 Cat)
-        // -------------------------------------------------------------------
-        renderPenaltyRulesList() {
-          const container = document.getElementById('penalty-rules-list');
-          if (!container) return;
-          container.innerHTML = PENALTIES.map((p) => `
-            <div class="rounded-2xl bg-[#1A070D] border border-[#D4AF37]/30 p-3 flex items-start gap-3">
-              <span class="w-8 h-8 rounded-xl shrink-0 bg-[#3A121D] border border-[#D4AF37]/45 text-[#FDE68A] font-display font-bold text-xs flex items-center justify-center">
-                ${p.id}
-              </span>
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-base leading-none">${p.icon}</span>
-                  <span class="font-display font-bold text-sm text-[#FAF0DC]">${escapeHtml(p.title)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2B0D16] border border-[#D4AF37]/35 text-[#F4C95D]">${escapeHtml(p.tag)}</span>
-                </div>
-                <p class="text-xs text-[#D5B8BC] mt-1 leading-relaxed">${escapeHtml(p.rule)}</p>
-              </div>
-            </div>
-          `).join('');
-        },
-
-        applyPenaltyCardVisual(p, opts = {}) {
-          const box = document.getElementById('penalty-display-box');
-          const accent = document.getElementById('penalty-accent-bar');
-          const numBadge = document.getElementById('penalty-num-badge');
-          const tagBadge = document.getElementById('penalty-tag-badge');
-          const emojiEl = document.getElementById('penalty-emoji');
-          const titleEl = document.getElementById('penalty-title');
-          const ruleEl = document.getElementById('penalty-rule');
-          if (!p || !box) return;
-
-          const isFinal = opts.final === true;
-          box.classList.remove('penalty-safe', 'penalty-duel', 'penalty-heavy');
-          if (isFinal) {
-            if (p.tone === 'safe') box.classList.add('penalty-safe');
-            else if (p.tone === 'duel') box.classList.add('penalty-duel');
-            else if (p.tone === 'heavy') box.classList.add('penalty-heavy');
-          }
-
-          if (accent) {
-            const grad = {
-              safe: 'from-emerald-400 via-[#F4C95D] to-emerald-500',
-              duel: 'from-[#F4C95D] via-amber-400 to-[#DC2626]',
-              heavy: 'from-[#DC2626] via-[#E11D48] to-[#F4C95D]',
-              normal: 'from-[#D4AF37] via-[#DC2626] to-[#F4C95D]'
-            };
-            accent.className = `absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${grad[p.tone] || grad.normal}`;
-          }
-
-          if (numBadge) numBadge.textContent = `ข้อ ${p.id} / 15`;
-          if (tagBadge) { tagBadge.textContent = p.tag; tagBadge.classList.remove('hidden'); }
-          if (emojiEl) emojiEl.textContent = p.icon;
-          if (titleEl) {
-            titleEl.textContent = p.title;
-            if (opts.pop) {
-              titleEl.classList.remove('roulette-step-pop');
-              void titleEl.offsetWidth;
-              titleEl.classList.add('roulette-step-pop');
-            }
-          }
-          if (ruleEl) ruleEl.textContent = opts.hideRule ? 'ลุ้นอยู่ว่าจะออกข้อไหน...!' : p.rule;
-        },
-
-        drawPenalty() {
-          if (this.isDrawingPenalty) return;
-          this.isDrawingPenalty = true;
-          if (this.penaltyTimer) clearTimeout(this.penaltyTimer);
-          this.stopWordChainTimer(false);
-          this.stopCategorySpin();
-
-          const btn = document.getElementById('btn-draw-penalty');
-          const box = document.getElementById('penalty-display-box');
-          const duelHint = document.getElementById('penalty-duel-hint');
-          const wcBox = document.getElementById('penalty-wordchain-box');
-          const catBox = document.getElementById('penalty-category-box');
-          const progWrap = document.getElementById('penalty-progress-wrap');
-          const progBar = document.getElementById('penalty-progress-bar');
-
-          if (btn) btn.disabled = true;
-          if (duelHint) duelHint.classList.add('hidden');
-          if (wcBox) wcBox.classList.add('hidden');
-          if (catBox) catBox.classList.add('hidden');
           if (progWrap) progWrap.classList.remove('hidden');
-          if (progBar) progBar.style.width = '0%';
-          if (box) box.classList.remove('penalty-card-tense', 'penalty-safe', 'penalty-duel', 'penalty-heavy');
+          if (spinBar) spinBar.style.width = '0%';
+          if (box) box.classList.remove('dt-card-revealed', 'dt-card-done', 'dt-card-tense');
 
           SoundEngine.ensureReady();
 
-          const lastIds = this.penaltyHistory.slice(0, 2).map((item) => item.id);
-          const winner = pickDistinctItem(PENALTIES, lastIds);
           const mode = this.state.settings.drawSuspense || 'high';
-          const schedule = buildSuspenseSchedule(mode, 0.85);
+          const schedule = pool.length === 1
+            ? buildSuspenseSchedule('fast', 0.85)
+            : buildSuspenseSchedule(mode, 0.78);
           const totalSteps = schedule.length;
           const notes = ['C5', 'D5', 'E5', 'G5', 'A5'];
 
           const finalize = () => {
-            this.currentPenalty = winner;
-            this.penaltyHistory.unshift({ id: winner.id, icon: winner.icon, title: winner.title, tag: winner.tag });
-            if (this.penaltyHistory.length > 10) this.penaltyHistory.length = 10;
+            // Remove drawn question from remaining pool so it disappears immediately
+            this.dtRemainingIds = this.dtRemainingIds.filter((id) => id !== winner.id);
+            this.dtAskedHistory.unshift(winner);
+            this.dtCurrent = winner;
+            this.saveDeepTalkState();
 
-            if (box) box.classList.remove('penalty-card-tense');
-            this.applyPenaltyCardVisual(winner, { final: true, pop: true });
-            if (progBar) progBar.style.width = '100%';
-            this.renderPenaltyHistory();
+            if (box) box.classList.remove('dt-card-tense');
+            if (spinBar) spinBar.style.width = '100%';
+            this.isDrawingDeepTalk = false;
+            this.renderDeepTalkUI(null);
+            this.applyDeepTalkCardVisual(winner, { final: true, pop: true });
 
-            if (winner.isDuel) {
-              if (duelHint) duelHint.classList.remove('hidden');
-              this.setDuelMode(true);
-              this.resetDuelGuesses();
-            }
-            if (winner.isWordChain && wcBox) {
-              wcBox.classList.remove('hidden');
-              this.updateWordChainUI(5000);
-            }
-            if (winner.isMemoryCat && catBox) {
-              catBox.classList.remove('hidden');
-              this.catAutoTimer = setTimeout(() => {
-                this.catAutoTimer = null;
-                if (this.currentView === 'penalty') this.spinMemoryCategory(true);
-              }, 240);
-            }
-
-            if (winner.isSafe) {
-              ConfettiFX.burst(42);
+            if (this.dtRemainingIds.length === 0) {
+              ConfettiFX.burst(60);
               SoundEngine.playWinnerFanfare();
+              this.showToast('สุ่มครบทั้ง 20 ข้อแล้ว! กด "เริ่มใหม่" เพื่อเริ่มรอบใหม่ได้เลย', 'success');
             } else {
-              ConfettiFX.burst(34);
               SoundEngine.playBoxPop();
             }
 
             if (typeof gsap !== 'undefined') {
-              gsap.fromTo('#penalty-display-box', { scale: 0.94 }, { scale: 1, duration: 0.36, ease: 'back.out(2)' });
+              gsap.fromTo('#dt-card-box', { scale: 0.94 }, { scale: 1, duration: 0.36, ease: 'back.out(1.8)' });
             }
 
-            this.penaltyTimer = setTimeout(() => {
-              this.penaltyTimer = null;
+            this.dtTimer = setTimeout(() => {
+              this.dtTimer = null;
               if (progWrap) progWrap.classList.add('hidden');
-              if (btn) btn.disabled = false;
-              this.isDrawingPenalty = false;
-            }, 260);
+            }, 220);
           };
 
           let lastShownId = null;
@@ -4570,10 +4264,930 @@
             const remaining = totalSteps - step;
             const delay = schedule[step];
 
+            const sample = pool.length === 1
+              ? pool[0]
+              : pickDistinctItem(pool, remaining === 1 ? [winner.id, lastShownId] : [lastShownId]);
+            lastShownId = sample.id;
+
+            // Never spoil the question text while shuffling
+            this.applyDeepTalkCardVisual(sample, {
+              spinning: true,
+              hideText: true,
+              pop: false
+            });
+            // Highlight corresponding card chip inside remaining deck
+            const chips = document.querySelectorAll('#dt-deck-grid .dt-deck-chip');
+            chips.forEach((el) => {
+              const idNum = Number(String(el.textContent || '').replace(/[^0-9]/g, ''));
+              el.classList.toggle('dt-chip-highlight', idNum === sample.id);
+            });
+
+            if (spinBar) spinBar.style.width = `${Math.round(progress * 96)}%`;
+
+            if (progress >= 0.72 && mode !== 'fast') {
+              if (box) box.classList.add('dt-card-tense');
+              if (remaining <= 4) SoundEngine.playHeartbeat();
+              else SoundEngine.playTick(notes[(step + 2) % notes.length]);
+            } else {
+              SoundEngine.playTick(notes[step % notes.length]);
+            }
+
+            step += 1;
+            this.dtTimer = setTimeout(runStep, delay);
+          };
+
+          runStep();
+        },
+
+        resetDeepTalk() {
+          this.cancelActiveDeepTalk();
+          this.dtRemainingIds = DEEP_TALK_QUESTIONS.map((q) => q.id);
+          this.dtAskedHistory = [];
+          this.dtCurrent = null;
+          this.saveDeepTalkState();
+          this.renderDeepTalkUI();
+          SoundEngine.ensureReady().then((ok) => { if (ok) SoundEngine.playBoxPop(); });
+          this.showToast('คืนคำถาม Deep Talk ครบทั้ง 20 ข้อแล้ว!', 'success');
+        },
+
+        // -------------------------------------------------------------------
+        // CLIPBOARD, URL & COUNTDOWN CLOCK HELPERS
+        // -------------------------------------------------------------------
+        copyTextToClipboard(text, successMsg = 'คัดลอกเรียบร้อยแล้ว') {
+          const val = String(text || '');
+          if (!val) return false;
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = val;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, val.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) {
+              this.showToast(successMsg, 'success');
+              return true;
+            }
+          } catch {
+            // Fall through to warning toast below
+          }
+          this.showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตัวเองครับ', 'warning');
+          return false;
+        },
+
+        getSubmitUrl() {
+          const room = sanitizeRoomCode(this.state.settings.roomCode);
+          const custom = normalizeQrBaseUrl(this.state.settings.customQrUrl);
+          try {
+            const rawBase = custom || window.location.href;
+            const parsed = new URL(rawBase);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+              parsed.searchParams.set('room', room);
+              parsed.searchParams.set('mode', 'submit');
+              parsed.hash = '';
+              return parsed.href;
+            }
+          } catch {
+            // Ignore non-standard preview/blob URLs
+          }
+          return `https://example.com/?room=${encodeURIComponent(room)}&mode=submit`;
+        },
+
+        startCountdownClock() {
+          if (this.countdownTimer) {
+            clearInterval(this.countdownTimer);
+            this.countdownTimer = null;
+          }
+          this.updateCountdownTick();
+          this.countdownTimer = setInterval(() => this.updateCountdownTick(), 1000);
+        },
+
+        updateCountdownTick() {
+          const targetYear = Math.min(2099, Math.max(2025, Number(this.state.settings.targetYear) || DEFAULT_TARGET_YEAR));
+          const targetTime = new Date(targetYear, 0, 1, 0, 0, 0).getTime();
+          const diff = targetTime - Date.now();
+
+          const daysEl = document.getElementById('cd-days');
+          const hoursEl = document.getElementById('cd-hours');
+          const minsEl = document.getElementById('cd-mins');
+          const secsEl = document.getElementById('cd-secs');
+          const subEl = document.getElementById('countdown-subtitle');
+
+          if (diff <= 0) {
+            if (daysEl) daysEl.textContent = '00';
+            if (hoursEl) hoursEl.textContent = '00';
+            if (minsEl) minsEl.textContent = '00';
+            if (secsEl) secsEl.textContent = '00';
+            if (subEl) subEl.textContent = `🎉 สวัสดีปีใหม่ ${targetYear}! 🎉`;
+            return;
+          }
+
+          const totalSecs = Math.floor(diff / 1000);
+          const days = Math.floor(totalSecs / 86400);
+          const hours = Math.floor((totalSecs % 86400) / 3600);
+          const mins = Math.floor((totalSecs % 3600) / 60);
+          const secs = totalSecs % 60;
+
+          if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+          if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+          if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+          if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+          if (subEl) subEl.textContent = `HAPPY NEW YEAR ${targetYear}`;
+        },
+
+        // -------------------------------------------------------------------
+        // QR CODE GENERATION, COPY & DOWNLOAD
+        // -------------------------------------------------------------------
+        updateQrCode() {
+          const container = document.getElementById('qr-container');
+          const previewEl = document.getElementById('qr-url-preview');
+          const submitUrl = this.getSubmitUrl();
+          const isPreviewPlaceholder = !this.state.settings.customQrUrl && !/^https?:/i.test(window.location.href || '');
+
+          if (previewEl) {
+            previewEl.textContent = isPreviewPlaceholder
+              ? 'ตั้งค่า URL จริงในปุ่มฟันเฟืองเพื่อสร้าง QR ใช้งาน'
+              : submitUrl;
+            previewEl.title = submitUrl;
+          }
+
+          if (!container) return;
+          container.innerHTML = '';
+          this.qrInstance = null;
+
+          if (typeof QRCode === 'undefined') {
+            container.innerHTML = '<div class="text-[11px] font-semibold text-[#5E111B] px-2">ไม่สามารถโหลดตัวสร้าง QR ได้</div>';
+            return;
+          }
+
+          try {
+            this.qrInstance = new QRCode(container, {
+              text: submitUrl,
+              width: 152,
+              height: 152,
+              colorDark: '#2A070C',
+              colorLight: '#EFE6D5',
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          } catch (err) {
+            console.warn('QRCode render error:', err);
+            container.innerHTML = '<div class="text-[11px] font-semibold text-[#5E111B] px-2">สร้าง QR ไม่สำเร็จ</div>';
+          }
+        },
+
+        copySubmitUrl() {
+          const submitUrl = this.getSubmitUrl();
+          this.copyTextToClipboard(submitUrl, 'คัดลอกลิงก์หน้าเขียนคำอวยพรแล้ว!');
+        },
+
+        copyRoomCode() {
+          const inputVal = document.getElementById('setting-room-code')?.value;
+          const room = sanitizeRoomCode(inputVal || this.state.settings.roomCode);
+          this.copyTextToClipboard(room, `คัดลอกรหัสห้อง ${room} แล้ว!`);
+        },
+
+        downloadQrPng() {
+          const container = document.getElementById('qr-container');
+          if (!container) return;
+          const room = sanitizeRoomCode(this.state.settings.roomCode);
+          const canvas = container.querySelector('canvas');
+          const img = container.querySelector('img');
+          let dataUrl = '';
+
+          try {
+            if (canvas && typeof canvas.toDataURL === 'function') {
+              dataUrl = canvas.toDataURL('image/png');
+            } else if (img && img.src) {
+              dataUrl = img.src;
+            }
+          } catch {
+            dataUrl = '';
+          }
+
+          if (!dataUrl) {
+            this.showToast('ไม่พบภาพ QR Code สำหรับดาวน์โหลดครับ', 'warning');
+            return;
+          }
+
+          const link = document.createElement('a');
+          link.href = dataUrl;
+          link.download = `QR-NewYear-${room}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          this.showToast('ดาวน์โหลดภาพ QR Code เรียบร้อย!', 'success');
+        },
+
+        // -------------------------------------------------------------------
+        // MAIN STAGE RENDERING, SEARCH, FILTER & PARTICIPANT MANAGEMENT
+        // -------------------------------------------------------------------
+        handleSearch(val) {
+          this.searchQuery = String(val || '').trim().toLowerCase();
+          this.renderParticipantsList();
+        },
+
+        setFilter(mode) {
+          this.filterMode = ['all', 'waiting', 'opened'].includes(mode) ? mode : 'all';
+          ['all', 'waiting', 'opened'].forEach((m) => {
+            const btn = document.getElementById(`filter-${m}`);
+            if (!btn) return;
+            btn.className = m === this.filterMode
+              ? 'py-1.5 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow-sm transition'
+              : 'py-1.5 rounded-lg text-[#E2C6CA] hover:bg-[#FDE68A]/10 transition';
+          });
+          this.renderParticipantsList();
+        },
+
+        renderAll() {
+          const list = Array.isArray(this.state.participants) ? this.state.participants : [];
+          const total = list.length;
+          const openedList = list.filter((p) => Boolean(p.opened));
+          const openedCount = openedList.length;
+          const waitingCount = total - openedCount;
+          const pct = total > 0 ? Math.round((openedCount / total) * 100) : 0;
+
+          const eventTitle = this.state.settings.eventTitle || 'NEW YEAR COUNTDOWN 2027';
+          const targetYear = Number(this.state.settings.targetYear) || DEFAULT_TARGET_YEAR;
+          const noRepeat = this.state.settings.noRepeat !== false;
+
+          const setText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+          };
+
+          setText('header-event-title', eventTitle);
+          setText('header-room-badge', sanitizeRoomCode(this.state.settings.roomCode));
+          setText('stage-base-text', `HAPPY NEW YEAR ${targetYear}`);
+          setText('stat-total-inline', String(total));
+          setText('stat-waiting-inline', String(waitingCount));
+          setText('stat-waiting', String(waitingCount));
+          setText('stat-opened', String(openedCount));
+          setText('btn-opened-badge', String(openedCount));
+          setText('stat-progress-text', `${openedCount} / ${total}`);
+          setText('stat-progress-pct', `${pct}%`);
+
+          const progBar = document.getElementById('stat-progress-bar');
+          if (progBar) progBar.style.width = `${pct}%`;
+
+          const nrBadge = document.getElementById('repeat-rule-badge');
+          if (nrBadge) {
+            nrBadge.innerHTML = noRepeat
+              ? '<i class="fa-solid fa-shield-halved text-[#F4C95D]"></i><span>ไม่สุ่มซ้ำ</span>'
+              : '<i class="fa-solid fa-repeat text-[#FB7185]"></i><span>สุ่มซ้ำได้</span>';
+          }
+
+          this.updateOrbitToggleBtn();
+          this.updateCountdownTick();
+
+          // Update primary draw button state
+          const drawBtn = document.getElementById('btn-draw');
+          const eligibleCount = noRepeat ? waitingCount : total;
+          if (drawBtn && !this.isDrawing) {
+            drawBtn.disabled = eligibleCount === 0;
+            if (total === 0) {
+              drawBtn.innerHTML = '<i class="fa-solid fa-envelope text-[#FDE68A]"></i><span>รอเพื่อนส่งคำอวยพร...</span>';
+            } else if (eligibleCount === 0) {
+              drawBtn.innerHTML = '<i class="fa-solid fa-circle-check text-[#FDE68A]"></i><span>เปิดอ่านครบทุกคนแล้ว</span>';
+            } else {
+              drawBtn.innerHTML = '<i class="fa-solid fa-envelope-open-text text-[#FDE68A]"></i><span>สุ่มเปิดคำอวยพร</span>';
+            }
+          }
+
+          // Latest opened card
+          const latestEl = document.getElementById('latest-opened-card');
+          if (latestEl) {
+            if (openedList.length === 0) {
+              latestEl.className = 'rounded-2xl bg-[#19060C] border border-dashed border-[#D4AF37]/40 p-3 text-[11px] text-[#D5B8BC] text-center';
+              latestEl.textContent = 'ยังไม่มีคำอวยพรที่เปิด — กด "สุ่มเปิดคำอวยพร" ได้เลย';
+            } else {
+              const latest = [...openedList].sort((a, b) => (b.openedOrder || 0) - (a.openedOrder || 0))[0];
+              latestEl.className = 'rounded-2xl bg-[#260C14] border border-[#F4C95D]/55 p-3 text-left flex items-center gap-2.5 shadow-inner';
+              latestEl.innerHTML = `
+                <span class="w-10 h-10 rounded-full shrink-0 overflow-hidden border-2 border-[#F4C95D] bg-[#19060C] flex items-center justify-center">
+                  ${renderAvatarInner(latest.avatar, latest.name)}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-display font-bold text-xs text-[#FDE68A] truncate">${escapeHtml(latest.name)}</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-[#B91C1C] text-[#FFF8EB] text-[9px] font-bold shrink-0">#${Number(latest.openedOrder) || 1}</span>
+                  </div>
+                  <p class="text-[11px] text-[#E6CCD0] truncate mt-0.5">${escapeHtml(latest.message || '-')}</p>
+                </div>
+              `;
+            }
+          }
+
+          this.renderParticipantsList();
+        },
+
+        renderParticipantsList() {
+          const container = document.getElementById('participants-list');
+          if (!container) return;
+
+          const all = Array.isArray(this.state.participants) ? this.state.participants : [];
+          const q = this.searchQuery || '';
+          const filtered = all.filter((p) => {
+            if (this.filterMode === 'waiting' && p.opened) return false;
+            if (this.filterMode === 'opened' && !p.opened) return false;
+            if (q && !String(p.name || '').toLowerCase().includes(q)) return false;
+            return true;
+          });
+
+          if (filtered.length === 0) {
+            container.innerHTML = `
+              <div class="rounded-2xl bg-[#19060C] border border-dashed border-[#D4AF37]/35 px-3 py-6 text-center text-xs text-[#D5B8BC]">
+                ${all.length === 0 ? 'ยังไม่มีเพื่อนส่งคำอวยพร<br/>สแกน QR หรือกด + เพื่อส่งได้เลย!' : 'ไม่พบรายชื่อที่ตรงกับตัวกรอง'}
+              </div>
+            `;
+            return;
+          }
+
+          container.innerHTML = filtered.map((p) => {
+            const opened = Boolean(p.opened);
+            return `
+              <div class="rounded-2xl bg-[#1A070D] border ${opened ? 'border-[#F4C95D]/40' : 'border-[#D4AF37]/25'} p-2.5 flex items-center gap-2.5 transition hover:border-[#F4C95D]/70">
+                <span class="w-10 h-10 rounded-full shrink-0 overflow-hidden bg-[#2B0D16] border-2 ${opened ? 'border-[#F4C95D]/80' : 'border-[#DC2626]/80'} flex items-center justify-center text-base">
+                  ${renderAvatarInner(p.avatar, p.name)}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="font-display font-bold text-xs sm:text-sm text-[#FAF0DC] truncate">${escapeHtml(p.name)}</div>
+                  <div class="text-[10px] ${opened ? 'text-[#FDE68A]' : 'text-[#D5B8BC]'} truncate">
+                    ${opened ? `เปิดอ่านแล้ว (#${Number(p.openedOrder) || 1})` : 'ซองลับ รอลุ้นเปิดพร้อมกัน'}
+                  </div>
+                </div>
+                ${opened
+                  ? `<button type="button" data-action="reopen" data-id="${safeAttrId(p.id)}" class="px-2.5 py-1 rounded-full bg-[#3A121D] hover:bg-[#521728] border border-[#F4C95D]/55 text-[#FDE68A] text-[10px] font-bold shrink-0 transition">เปิดดู</button>`
+                  : `<span class="px-2 py-0.5 rounded-full bg-[#7F1D1D]/75 border border-[#FB7185]/45 text-[#FFE4E6] text-[10px] font-bold shrink-0"><i class="fa-solid fa-lock mr-1 text-[8px]"></i>รอเปิด</span>`
+                }
+              </div>
+            `;
+          }).join('');
+        },
+
+        renderOpenedArchive() {
+          const container = document.getElementById('opened-archive-list');
+          if (!container) return;
+
+          const opened = (this.state.participants || [])
+            .filter((p) => Boolean(p.opened))
+            .sort((a, b) => (b.openedOrder || 0) - (a.openedOrder || 0));
+
+          if (opened.length === 0) {
+            container.innerHTML = '<div class="py-10 text-center text-sm text-[#D5B8BC]">ยังไม่มีคำอวยพรที่เปิดอ่าน — กด "สุ่มเปิดคำอวยพร" บนหน้าเวทีได้เลย</div>';
+            return;
+          }
+
+          container.innerHTML = opened.map((p) => `
+            <div class="rounded-2xl bg-[#240B13] border border-[#D4AF37]/45 p-4 flex items-start gap-3 shadow-md">
+              <span class="w-12 h-12 rounded-full shrink-0 overflow-hidden border-2 border-[#F4C95D] bg-[#19060C] flex items-center justify-center text-lg">
+                ${renderAvatarInner(p.avatar, p.name)}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display font-bold text-sm sm:text-base text-[#FDE68A] break-words">${escapeHtml(p.name)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#B91C1C] text-[#FFF8EB] text-[10px] font-extrabold">#${Number(p.openedOrder) || 1}</span>
+                </div>
+                <p class="reveal-message-box text-xs sm:text-sm text-[#FAF0DC] mt-1.5 leading-relaxed whitespace-pre-line">${escapeHtml(p.message || '-')}</p>
+              </div>
+            </div>
+          `).join('');
+        },
+
+        renderManageList() {
+          const container = document.getElementById('manage-list');
+          if (!container) return;
+
+          const list = Array.isArray(this.state.participants) ? this.state.participants : [];
+          if (list.length === 0) {
+            container.innerHTML = '<div class="py-10 text-center text-sm text-[#D5B8BC]">ยังไม่มีรายชื่อเพื่อนในห้องนี้</div>';
+            return;
+          }
+
+          container.innerHTML = list.map((p) => {
+            const opened = Boolean(p.opened);
+            const showMsg = opened || this.hostRevealText;
+            return `
+              <div class="rounded-2xl bg-[#240B13] border ${opened ? 'border-[#F4C95D]/50' : 'border-[#D4AF37]/30'} p-3 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="flex items-start gap-3 flex-1 min-w-0">
+                  <span class="w-10 h-10 rounded-full shrink-0 overflow-hidden border-2 border-[#D4AF37] bg-[#19060C] flex items-center justify-center text-base">
+                    ${renderAvatarInner(p.avatar, p.name)}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-display font-bold text-sm text-[#FAF0DC] truncate">${escapeHtml(p.name)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${opened ? 'bg-[#F4C95D] text-[#2A070C]' : 'bg-[#7F1D1D] text-[#FFE4E6]'}">
+                        ${opened ? `เปิดแล้ว #${Number(p.openedOrder) || 1}` : 'รอเปิด'}
+                      </span>
+                    </div>
+                    <p class="reveal-message-box text-[11px] text-[#D5B8BC] mt-1 ${showMsg ? 'whitespace-pre-line text-[#F5E6C8]' : 'italic'}">
+                      ${showMsg ? escapeHtml(p.message || '-') : '🔒 ซ่อนข้อความไว้ (กดปุ่มแสดงข้อความด้านบนเพื่อตรวจสอบ)'}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 justify-end">
+                  <button type="button" data-action="toggle-opened" data-id="${safeAttrId(p.id)}" class="btn-secondary-festive px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap">
+                    ${opened ? 'ตั้งเป็นรอเปิด' : 'ตั้งเป็นเปิดแล้ว'}
+                  </button>
+                  <button type="button" data-action="delete" data-id="${safeAttrId(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-rose-900/80 hover:bg-rose-800 border border-rose-400/50 text-rose-100 text-[11px] font-bold transition" title="ลบรายการนี้">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        },
+
+        toggleHostRevealText() {
+          this.hostRevealText = !this.hostRevealText;
+          const btn = document.getElementById('btn-host-reveal-toggle');
+          if (btn) {
+            btn.innerHTML = this.hostRevealText
+              ? '<i class="fa-solid fa-eye-slash"></i><span>ซ่อนข้อความที่ยังไม่เปิด</span>'
+              : '<i class="fa-solid fa-eye"></i><span>แสดงข้อความที่ยังไม่เปิด</span>';
+          }
+          this.renderManageList();
+        },
+
+        async toggleWishOpened(id) {
+          const item = (this.state.participants || []).find((p) => p.id === id);
+          if (!item) return;
+          const nextOpened = !item.opened;
+          const patch = nextOpened
+            ? { opened: true, openedOrder: this.getNextOpenedOrder(), openedAt: Date.now() }
+            : { opened: false, openedOrder: 0, openedAt: 0 };
+
+          this.state.participants = this.state.participants.map((p) => (p.id === id ? { ...p, ...patch } : p));
+          OrbitFX.syncParticipants(this.state.participants);
+          this.renderAll();
+          this.renderManageList();
+          await CloudSync.updateWish(id, patch);
+          this.showToast(nextOpened ? `เปลี่ยน "${item.name}" เป็นเปิดอ่านแล้ว` : `รีเซ็ต "${item.name}" กลับเป็นรอเปิดแล้ว`, 'info');
+        },
+
+        async deleteWish(id) {
+          const item = (this.state.participants || []).find((p) => p.id === id);
+          if (!item) return;
+          this.state.participants = this.state.participants.filter((p) => p.id !== id);
+          OrbitFX.syncParticipants(this.state.participants);
+          this.renderAll();
+          this.renderManageList();
+          await CloudSync.deleteWish(id);
+          this.showToast(`ลบคำอวยพรของ "${item.name}" แล้ว`, 'info');
+        },
+
+        async resetAllOpenedStatus() {
+          const openedItems = (this.state.participants || []).filter((p) => Boolean(p.opened));
+          if (openedItems.length === 0) {
+            this.showToast('ทุกรายการอยู่ในสถานะ "รอเปิด" อยู่แล้วครับ', 'info');
+            return;
+          }
+          const patch = { opened: false, openedOrder: 0, openedAt: 0 };
+          this.state.participants = this.state.participants.map((p) => ({ ...p, ...patch }));
+          OrbitFX.syncParticipants(this.state.participants);
+          this.renderAll();
+          this.renderManageList();
+          await Promise.all(openedItems.map((p) => CloudSync.updateWish(p.id, patch)));
+          this.showToast('รีเซ็ตสถานะทุกรายการเป็น "รอเปิด" เรียบร้อย!', 'success');
+        },
+
+        async requestClearAll() {
+          const btn = document.getElementById('btn-clear-all-confirm');
+          if ((this.state.participants || []).length === 0) {
+            this.showToast('ไม่มีรายการให้ลบครับ', 'info');
+            return;
+          }
+          if (!this.clearAllArmed) {
+            this.clearAllArmed = true;
+            if (btn) btn.textContent = 'กดยืนยันลบทั้งหมด?';
+            if (this.clearAllTimer) clearTimeout(this.clearAllTimer);
+            this.clearAllTimer = setTimeout(() => this.resetClearAllArm(), 4000);
+            return;
+          }
+
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'กำลังลบ...';
+          }
+          const toDelete = [...(this.state.participants || [])];
+          this.state.participants = [];
+          OrbitFX.syncParticipants([]);
+          this.renderAll();
+          this.renderManageList();
+          await Promise.all(toDelete.map((p) => CloudSync.deleteWish(p.id)));
+          this.resetClearAllArm();
+          this.showToast('ลบคำอวยพรทั้งหมดเรียบร้อยแล้ว', 'success');
+        },
+
+        // -------------------------------------------------------------------
+        // SUBMIT WISH FORM (WITH REQUIRED PHOTO)
+        // -------------------------------------------------------------------
+        async handleWishSubmit(e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('input-wish-name');
+          const msgInput = document.getElementById('input-wish-message');
+          const zone = document.getElementById('photo-dropzone');
+          const errEl = document.getElementById('photo-error-msg');
+          const submitBtn = document.getElementById('btn-submit-wish');
+
+          if (!this.uploadedPhotoDataUrl) {
+            if (errEl) errEl.classList.remove('hidden');
+            if (zone) {
+              zone.classList.remove('photo-error');
+              void zone.offsetWidth;
+              zone.classList.add('photo-error');
+              zone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            this.showToast('กรุณาอัปโหลดรูปภาพประจำตัวก่อนส่งคำอวยพรครับ', 'warning');
+            return;
+          }
+
+          const name = String(nameInput?.value || '').trim();
+          const message = String(msgInput?.value || '').trim();
+          if (!name) {
+            nameInput?.focus();
+            this.showToast('กรุณากรอกชื่อหรือชื่อเล่นก่อนครับ', 'warning');
+            return;
+          }
+          if (!message) {
+            msgInput?.focus();
+            this.showToast('กรุณาเขียนคำอวยพรปีใหม่ก่อนส่งครับ', 'warning');
+            return;
+          }
+
+          const item = {
+            id: generateId(),
+            name: name.slice(0, 40),
+            message: message.slice(0, 400),
+            avatar: this.uploadedPhotoDataUrl,
+            opened: false,
+            openedOrder: 0,
+            openedAt: 0,
+            createdAt: Date.now()
+          };
+
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            if (!this.state.participants.some((p) => p.id === item.id)) {
+              this.state.participants = [...this.state.participants, item];
+              OrbitFX.syncParticipants(this.state.participants);
+              this.renderAll();
+            }
+            await CloudSync.addWish(item);
+
+            document.getElementById('wish-submit-form')?.classList.add('hidden');
+            document.getElementById('wish-submit-success')?.classList.remove('hidden');
+            SoundEngine.ensureReady().then((ok) => { if (ok) SoundEngine.playBoxPop(); });
+            ConfettiFX.burst(42);
+            this.showToast('ส่งคำอวยพรเข้าซองลับเรียบร้อย!', 'success');
+          } catch (err) {
+            console.warn('handleWishSubmit error:', err);
+            this.showToast('ส่งคำอวยพรไม่สำเร็จ กรุณาลองอีกครั้งครับ', 'warning');
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        },
+
+        resetSubmitForm() {
+          const nameInput = document.getElementById('input-wish-name');
+          const msgInput = document.getElementById('input-wish-message');
+          const charCount = document.getElementById('wish-char-count');
+          const errEl = document.getElementById('photo-error-msg');
+          if (nameInput) nameInput.value = '';
+          if (msgInput) msgInput.value = '';
+          if (charCount) charCount.textContent = '0';
+          if (errEl) errEl.classList.add('hidden');
+          this.clearUploadedPhoto();
+          document.getElementById('wish-submit-success')?.classList.add('hidden');
+          document.getElementById('wish-submit-form')?.classList.remove('hidden');
+        },
+
+        // -------------------------------------------------------------------
+        // MAIN STAGE ROULETTE & ENVELOPE REVEAL
+        // -------------------------------------------------------------------
+        startDraw() {
+          if (this.isDrawing) return;
+          const all = Array.isArray(this.state.participants) ? this.state.participants : [];
+          if (all.length === 0) {
+            this.showToast('ยังไม่มีเพื่อนส่งคำอวยพร ให้เพื่อนสแกน QR หรือกดเขียนคำอวยพรก่อนครับ', 'warning');
+            return;
+          }
+          const noRepeat = this.state.settings.noRepeat !== false;
+          const pool = noRepeat ? all.filter((p) => !p.opened) : all;
+          if (pool.length === 0) {
+            this.showToast('เปิดคำอวยพรครบทุกคนแล้ว! รีเซ็ตเป็น "รอเปิด" ได้ในหน้าจัดการรายชื่อครับ', 'warning');
+            return;
+          }
+
+          const winner = pool[secureRandomInt(pool.length)];
+          this.isDrawing = true;
+          ThreeScene.drawBoost = true;
+
+          const drawBtn = document.getElementById('btn-draw');
+          const overlay = document.getElementById('roulette-overlay');
+          const card = document.getElementById('roulette-card');
+          const iconEl = document.getElementById('roulette-icon');
+          const labelEl = document.getElementById('roulette-label');
+          const avatarEl = document.getElementById('roulette-avatar');
+          const nameEl = document.getElementById('roulette-name');
+          const deptEl = document.getElementById('roulette-dept');
+          const barEl = document.getElementById('roulette-progress-bar');
+          const haloEl = document.getElementById('stage-halo');
+          const statusPill = document.getElementById('stage-status-pill');
+
+          if (drawBtn) drawBtn.disabled = true;
+          if (overlay) overlay.classList.remove('hidden');
+          if (card) card.classList.remove('roulette-card-tense', 'roulette-card-winner');
+          if (iconEl) iconEl.className = 'fa-solid fa-spinner fa-spin text-[#FB7185]';
+          if (labelEl) labelEl.textContent = 'กำลังสุ่มชื่อผู้โชคดี...';
+          if (deptEl) deptEl.textContent = 'คำอวยพรยังซ่อนอยู่ เตรียมลุ้น!';
+          if (barEl) barEl.style.width = '0%';
+          if (haloEl) haloEl.classList.add('drawing-active');
+          if (statusPill) {
+            statusPill.textContent = 'กำลังสุ่มผู้โชคดี...';
+            statusPill.className = 'text-[10px] sm:text-[11px] font-bold text-[#2A070C] bg-[#F4C95D] px-3 py-1 rounded-full border border-[#FFF8EB] shadow shrink-0 whitespace-nowrap animate-pulse';
+          }
+
+          SoundEngine.ensureReady();
+
+          const mode = this.state.settings.drawSuspense || 'high';
+          const schedule = pool.length === 1
+            ? buildSuspenseSchedule('fast', 0.85)
+            : buildSuspenseSchedule(mode, 1.0);
+          const totalSteps = schedule.length;
+          const notes = ['C5', 'D5', 'E5', 'G5', 'A5'];
+
+          const finishDraw = () => {
+            const nextOrder = winner.opened ? (Number(winner.openedOrder) || this.getNextOpenedOrder()) : this.getNextOpenedOrder();
+            const patch = { opened: true, openedOrder: nextOrder, openedAt: Date.now() };
+            const updatedWinner = { ...winner, ...patch };
+
+            this.state.participants = this.state.participants.map((p) => (p.id === winner.id ? updatedWinner : p));
+            CloudSync.updateWish(winner.id, patch);
+            OrbitFX.syncParticipants(this.state.participants);
+
+            if (avatarEl) avatarEl.innerHTML = renderAvatarInner(updatedWinner.avatar, updatedWinner.name);
+            if (nameEl) {
+              nameEl.textContent = updatedWinner.name;
+              nameEl.classList.remove('roulette-step-pop');
+              void nameEl.offsetWidth;
+              nameEl.classList.add('roulette-step-pop');
+            }
+            if (iconEl) iconEl.className = 'fa-solid fa-crown text-[#FDE047]';
+            if (labelEl) labelEl.textContent = 'ได้ผู้โชคดีแล้ว!';
+            if (deptEl) deptEl.textContent = 'กำลังเปิดซองคำอวยพรลับ...';
+            if (card) {
+              card.classList.remove('roulette-card-tense');
+              card.classList.add('roulette-card-winner');
+            }
+            if (barEl) barEl.style.width = '100%';
+
+            SoundEngine.playWinnerFanfare();
+            ConfettiFX.burst(75);
+            ThreeScene.spawn3DFirework();
+
+            this.rouletteTimer = setTimeout(() => {
+              this.rouletteTimer = null;
+              this.isDrawing = false;
+              ThreeScene.drawBoost = false;
+              if (overlay) overlay.classList.add('hidden');
+              if (haloEl) haloEl.classList.remove('drawing-active');
+              if (statusPill) {
+                statusPill.textContent = 'พร้อมสุ่มคำอวยพร';
+                statusPill.className = 'text-[10px] sm:text-[11px] font-bold text-[#FFF8EB] bg-[#7F1D1D]/90 px-3 py-1 rounded-full border border-[#F4C95D]/70 shadow shrink-0 whitespace-nowrap';
+              }
+              this.renderAll();
+              this.showGiftReveal(updatedWinner);
+            }, 950);
+          };
+
+          let lastId = null;
+          let step = 0;
+
+          const runStep = () => {
+            if (step >= totalSteps) {
+              finishDraw();
+              return;
+            }
+            const progress = (step + 1) / totalSteps;
+            const remaining = totalSteps - step;
+            const sample = pool.length === 1
+              ? pool[0]
+              : pickDistinctItem(pool, remaining === 1 ? [winner.id, lastId] : [lastId]);
+            lastId = sample.id;
+
+            if (avatarEl) avatarEl.innerHTML = renderAvatarInner(sample.avatar, sample.name);
+            if (nameEl) nameEl.textContent = sample.name;
+            if (barEl) barEl.style.width = `${Math.round(progress * 96)}%`;
+
+            if (progress >= 0.72 && mode !== 'fast') {
+              if (card) card.classList.add('roulette-card-tense');
+              if (remaining <= 4) SoundEngine.playHeartbeat();
+              else SoundEngine.playTick(notes[(step + 2) % notes.length]);
+            } else {
+              SoundEngine.playTick(notes[step % notes.length]);
+            }
+
+            step += 1;
+            this.rouletteTimer = setTimeout(runStep, schedule[step - 1]);
+          };
+
+          runStep();
+        },
+
+        showGiftReveal(item) {
+          if (!item) return;
+          this.currentReveal = item;
+          const orderEl = document.getElementById('reveal-order-badge');
+          const avatarEl = document.getElementById('reveal-avatar');
+          const nameEl = document.getElementById('reveal-name');
+          const msgEl = document.getElementById('reveal-message');
+
+          if (orderEl) orderEl.textContent = `#${Number(item.openedOrder) || 1}`;
+          if (avatarEl) avatarEl.innerHTML = renderAvatarInner(item.avatar, item.name);
+          if (nameEl) nameEl.textContent = item.name || '-';
+          if (msgEl) msgEl.textContent = item.message || '-';
+
+          this.openModal('gift-reveal-overlay');
+          if (typeof gsap !== 'undefined') {
+            gsap.fromTo('#gift-reveal-card', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(1.7)' });
+          }
+        },
+
+        reopenWish(id) {
+          const item = (this.state.participants || []).find((p) => p.id === id);
+          if (item && item.opened) {
+            this.showGiftReveal(item);
+          }
+        },
+
+        // -------------------------------------------------------------------
+        // PENALTY RANDOMIZER (15 RULES) + #14 TIMER + #15 CATEGORIES
+        // -------------------------------------------------------------------
+        renderPenaltyRulesList() {
+          const container = document.getElementById('penalty-rules-list');
+          if (!container) return;
+          container.innerHTML = PENALTIES.map((p) => `
+            <div class="rounded-2xl bg-[#1A070D] border border-[#D4AF37]/30 p-3 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl shrink-0 bg-[#3A121D] border border-[#D4AF37]/45 text-[#FDE68A] font-display font-bold text-xs flex items-center justify-center">
+                ${p.id}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-base leading-none">${p.icon}</span>
+                  <span class="font-display font-bold text-sm text-[#FAF0DC]">${escapeHtml(p.title)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#2B0D16] border border-[#D4AF37]/40 text-[#F4C95D] text-[10px] font-bold">${escapeHtml(p.tag)}</span>
+                </div>
+                <p class="text-xs text-[#D5B8BC] mt-1 leading-relaxed">${escapeHtml(p.rule)}</p>
+              </div>
+            </div>
+          `).join('');
+        },
+
+        applyPenaltyVisual(p, opts = {}) {
+          const box = document.getElementById('penalty-display-box');
+          const numBadge = document.getElementById('penalty-num-badge');
+          const tagBadge = document.getElementById('penalty-tag-badge');
+          const emojiEl = document.getElementById('penalty-emoji');
+          const titleEl = document.getElementById('penalty-title');
+          const ruleEl = document.getElementById('penalty-rule');
+          const duelHint = document.getElementById('penalty-duel-hint');
+          const wcBox = document.getElementById('penalty-wordchain-box');
+          const catBox = document.getElementById('penalty-category-box');
+          if (!box) return;
+
+          box.classList.remove('penalty-safe', 'penalty-duel', 'penalty-heavy');
+          if (!opts.spinning && p) {
+            if (p.tone === 'safe') box.classList.add('penalty-safe');
+            else if (p.tone === 'duel') box.classList.add('penalty-duel');
+            else if (p.tone === 'heavy') box.classList.add('penalty-heavy');
+          }
+
+          if (numBadge) numBadge.textContent = p ? (opts.spinning ? `กำลังสุ่ม... #${p.id}` : `ข้อที่ ${p.id} / ${PENALTIES.length}`) : 'พร้อมสุ่ม';
+          if (tagBadge) {
+            if (p && p.tag) {
+              tagBadge.textContent = p.tag;
+              tagBadge.classList.remove('hidden');
+            } else {
+              tagBadge.classList.add('hidden');
+            }
+          }
+          if (emojiEl) emojiEl.textContent = p ? p.icon : '🎲';
+          if (titleEl) {
+            titleEl.textContent = p ? p.title : 'กดปุ่มเพื่อสุ่มบทลงโทษ';
+            if (opts.pop) {
+              titleEl.classList.remove('roulette-step-pop');
+              void titleEl.offsetWidth;
+              titleEl.classList.add('roulette-step-pop');
+            }
+          }
+          if (ruleEl) ruleEl.textContent = p ? (opts.spinning ? 'เตรียมลุ้นบทลงโทษรอบนี้...' : p.rule) : 'รวมกติกาสุดฮาครบ 15 ข้อ — กดสุ่มด้านล่างได้เลย!';
+
+          const showExtras = Boolean(p && !opts.spinning);
+          if (duelHint) duelHint.classList.toggle('hidden', !(showExtras && p.isDuel));
+          if (wcBox) wcBox.classList.toggle('hidden', !(showExtras && p.isWordChain));
+          if (catBox) catBox.classList.toggle('hidden', !(showExtras && p.isMemoryCat));
+        },
+
+        renderPenaltyRecentChips() {
+          const strip = document.getElementById('penalty-recent-chips');
+          const countPill = document.getElementById('penalty-draw-count-pill');
+          if (countPill) countPill.textContent = `สุ่มไปแล้ว ${this.penaltyDrawCount || 0} ครั้ง`;
+          if (!strip) return;
+          if (this.penaltyHistory.length === 0) {
+            strip.innerHTML = '';
+            return;
+          }
+          strip.innerHTML = this.penaltyHistory.slice(0, 6).map((p, idx) => `
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${idx === 0 ? 'bg-[#3A121D] border-[#F4C95D]/70 text-[#FDE68A]' : 'bg-[#19060C] border-[#D4AF37]/30 text-[#D5B8BC]'}">
+              ${p.icon} #${p.id} ${escapeHtml(p.title)}
+            </span>
+          `).join('');
+        },
+
+        drawPenalty() {
+          if (this.isDrawingPenalty) return;
+          this.stopCategorySpin();
+          this.stopWordChainTimer(false);
+          this.isDrawingPenalty = true;
+
+          const drawBtn = document.getElementById('btn-draw-penalty');
+          const box = document.getElementById('penalty-display-box');
+          const progWrap = document.getElementById('penalty-progress-wrap');
+          const progBar = document.getElementById('penalty-progress-bar');
+
+          if (drawBtn) drawBtn.disabled = true;
+          if (progWrap) progWrap.classList.remove('hidden');
+          if (progBar) progBar.style.width = '0%';
+          if (box) box.classList.remove('penalty-safe', 'penalty-duel', 'penalty-heavy', 'penalty-card-tense');
+
+          SoundEngine.ensureReady();
+
+          const avoidId = this.currentPenalty ? [this.currentPenalty.id] : [];
+          const winner = pickDistinctItem(PENALTIES, avoidId);
+          const mode = this.state.settings.drawSuspense || 'high';
+          const schedule = buildSuspenseSchedule(mode, 0.85);
+          const totalSteps = schedule.length;
+          const notes = ['C5', 'D5', 'E5', 'G5', 'A5'];
+
+          const finish = () => {
+            this.currentPenalty = winner;
+            this.penaltyDrawCount = (this.penaltyDrawCount || 0) + 1;
+            this.penaltyHistory.unshift(winner);
+            if (this.penaltyHistory.length > 20) this.penaltyHistory.length = 20;
+
+            if (box) box.classList.remove('penalty-card-tense');
+            if (progBar) progBar.style.width = '100%';
+            this.applyPenaltyVisual(winner, { pop: true });
+            this.renderPenaltyRecentChips();
+
+            if (winner.isSafe) {
+              ConfettiFX.burst(48);
+              SoundEngine.playWinnerFanfare();
+            } else {
+              SoundEngine.playBoxPop();
+            }
+
+            if (winner.isDuel && !this.duelOpen) {
+              this.toggleDuelMode();
+            }
+            if (winner.isWordChain) {
+              this.updateWordChainUI(5000);
+            }
+            if (winner.isMemoryCat) {
+              this.catAutoTimer = setTimeout(() => {
+                this.catAutoTimer = null;
+                this.spinMemoryCategory();
+              }, 350);
+            }
+
+            this.isDrawingPenalty = false;
+            if (drawBtn) drawBtn.disabled = false;
+            this.penaltyTimer = setTimeout(() => {
+              this.penaltyTimer = null;
+              if (progWrap) progWrap.classList.add('hidden');
+            }, 220);
+          };
+
+          let lastShownId = null;
+          let step = 0;
+
+          const runStep = () => {
+            if (step >= totalSteps) {
+              finish();
+              return;
+            }
+            const progress = (step + 1) / totalSteps;
+            const remaining = totalSteps - step;
             const sample = pickDistinctItem(PENALTIES, remaining === 1 ? [winner.id, lastShownId] : [lastShownId]);
             lastShownId = sample.id;
 
-            this.applyPenaltyCardVisual(sample, { hideRule: true, pop: remaining <= 6 });
+            this.applyPenaltyVisual(sample, { spinning: true });
             if (progBar) progBar.style.width = `${Math.round(progress * 96)}%`;
 
             if (progress >= 0.72 && mode !== 'fast') {
@@ -4585,77 +5199,81 @@
             }
 
             step += 1;
-            this.penaltyTimer = setTimeout(runStep, delay);
+            this.penaltyTimer = setTimeout(runStep, schedule[step - 1]);
           };
 
           runStep();
         },
 
-        renderPenaltyHistory() {
-          const countEl = document.getElementById('penalty-draw-count-pill');
-          const chipsEl = document.getElementById('penalty-recent-chips');
-          if (countEl) countEl.textContent = `สุ่มไปแล้ว ${this.penaltyHistory.length} ครั้ง`;
-          if (!chipsEl) return;
-          if (this.penaltyHistory.length === 0) { chipsEl.innerHTML = ''; return; }
-          chipsEl.innerHTML = this.penaltyHistory.slice(0, 6).map((h, i) => `
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border flex items-center gap-1 ${i === 0 ? 'bg-[#3D1420] border-[#F4C95D] text-[#FDE68A] font-bold shadow-sm' : 'bg-[#19060C] border-[#D4AF37]/40 text-[#D5B8BC]'}">
-              <span>${h.icon}</span><span>${h.id}. ${escapeHtml(h.title)}</span>
-            </span>
-          `).join('');
-        },
-
         clearPenaltyHistory() {
+          this.stopCategorySpin();
+          this.stopWordChainTimer(false);
           this.penaltyHistory = [];
-          this.renderPenaltyHistory();
-          this.showToast('ล้างประวัติการสุ่มบทลงโทษแล้ว', 'info');
+          this.penaltyDrawCount = 0;
+          this.currentPenalty = null;
+          this.applyPenaltyVisual(null);
+          this.renderPenaltyRecentChips();
+          this.showToast('ล้างประวัติบทลงโทษแล้ว', 'info');
         },
 
         // -------------------------------------------------------------------
         // PENALTY #14: 5-SECOND WORD CHAIN TIMER
         // -------------------------------------------------------------------
         updateWordChainUI(remainingMs) {
+          const clamped = Math.max(0, Math.min(5000, Number(remainingMs) || 0));
           const display = document.getElementById('wc-timer-display');
           const bar = document.getElementById('wc-timer-bar');
           const status = document.getElementById('wc-status-text');
-          const clamped = Math.max(0, Math.min(5000, remainingMs));
-          const pct = (clamped / 5000) * 100;
 
           if (display) {
             display.textContent = (clamped / 1000).toFixed(1);
-            display.classList.toggle('wc-urgent', clamped > 0 && clamped <= 2000);
+            display.classList.toggle('wc-urgent', this.wcRunning && clamped <= 2000 && clamped > 0);
           }
-          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-          if (status) {
-            if (clamped <= 0) status.textContent = 'หมดเวลา! โดนลงโทษ!';
-            else if (this.wcRunning) status.textContent = clamped <= 2000 ? 'เร็วเข้า!!' : 'กำลังจับเวลา...';
-            else status.textContent = 'พร้อมเริ่ม';
+          if (bar) {
+            bar.style.width = `${Math.round((clamped / 5000) * 100)}%`;
+          }
+          if (status && !this.wcRunning && clamped === 5000) {
+            status.textContent = 'พร้อมเริ่ม';
+            status.className = 'text-[11px] font-semibold text-[#D5B8BC]';
           }
         },
 
         startWordChainTimer() {
-          this.stopWordChainTimer(false);
+          if (this.wcInterval) {
+            clearInterval(this.wcInterval);
+            this.wcInterval = null;
+          }
+          SoundEngine.ensureReady();
           this.wcRunning = true;
           this.wcEndAt = Date.now() + 5000;
           this.wcLastSecShown = 5;
-          SoundEngine.ensureReady().then((ok) => { if (ok) SoundEngine.playTimerBeep(false); });
+          const status = document.getElementById('wc-status-text');
+          if (status) {
+            status.textContent = 'กำลังจับเวลา...';
+            status.className = 'text-[11px] font-bold text-[#F4C95D]';
+          }
           this.updateWordChainUI(5000);
+          SoundEngine.playTimerBeep(false);
 
           this.wcInterval = setInterval(() => {
             const left = this.wcEndAt - Date.now();
             if (left <= 0) {
               this.stopWordChainTimer(false);
               this.updateWordChainUI(0);
+              if (status) {
+                status.textContent = 'หมดเวลา! โดนลงโทษ!';
+                status.className = 'text-[11px] font-extrabold text-[#FB7185]';
+              }
               SoundEngine.playTimeUp();
-              this.showToast('หมดเวลา 5 วินาที! คนนี้โดนลงโทษ', 'warning');
               return;
             }
-            const secCeil = Math.ceil(left / 1000);
-            if (secCeil < this.wcLastSecShown) {
-              this.wcLastSecShown = secCeil;
-              SoundEngine.playTimerBeep(secCeil <= 2);
+            const wholeSec = Math.ceil(left / 1000);
+            if (wholeSec < this.wcLastSecShown) {
+              this.wcLastSecShown = wholeSec;
+              if (wholeSec <= 3) SoundEngine.playTimerBeep(wholeSec <= 2);
             }
             this.updateWordChainUI(left);
-          }, 60);
+          }, 50);
         },
 
         stopWordChainTimer(resetDisplay = true) {
@@ -4664,7 +5282,11 @@
             this.wcInterval = null;
           }
           this.wcRunning = false;
-          if (resetDisplay) this.updateWordChainUI(5000);
+          const display = document.getElementById('wc-timer-display');
+          if (display) display.classList.remove('wc-urgent');
+          if (resetDisplay) {
+            this.updateWordChainUI(5000);
+          }
         },
 
         // -------------------------------------------------------------------
@@ -4674,9 +5296,9 @@
           const strip = document.getElementById('cat-pills-strip');
           if (!strip) return;
           strip.innerHTML = MEMORY_CATEGORIES.map((c) => {
-            let cls = 'cat-pill';
-            if (winnerId && c.id === winnerId) cls += ' cat-pill-winner';
-            else if (activeId && c.id === activeId) cls += ' cat-pill-active';
+            const cls = winnerId === c.id
+              ? 'cat-pill cat-pill-winner'
+              : (activeId === c.id ? 'cat-pill cat-pill-active' : 'cat-pill');
             return `<span class="${cls}">${c.icon} ${escapeHtml(c.name)}</span>`;
           }).join('');
         },
@@ -4695,149 +5317,114 @@
           if (btn) btn.disabled = false;
         },
 
-        spinMemoryCategory(fromAuto = false) {
+        spinMemoryCategory() {
           if (this.isSpinningCategory) return;
+          this.stopCategorySpin();
           this.isSpinningCategory = true;
-          if (this.catTimer) clearTimeout(this.catTimer);
 
+          const btn = document.getElementById('btn-spin-category');
+          const statusEl = document.getElementById('cat-spin-status');
           const iconEl = document.getElementById('cat-spin-icon');
           const nameEl = document.getElementById('cat-spin-name');
           const exEl = document.getElementById('cat-spin-example');
-          const statusEl = document.getElementById('cat-spin-status');
-          const btn = document.getElementById('btn-spin-category');
-
           if (btn) btn.disabled = true;
           if (statusEl) statusEl.textContent = 'กำลังสุ่มหมวด...';
-          if (exEl) exEl.textContent = 'เตรียมจำคำต่อกันให้ดีนะ!';
+
           SoundEngine.ensureReady();
 
-          const winner = pickDistinctItem(MEMORY_CATEGORIES, this.currentCategory ? [this.currentCategory.id] : []);
-          const isFast = (this.state.settings.drawSuspense || 'high') === 'fast';
-          const schedule = buildSuspenseSchedule(isFast ? 'fast' : 'normal', fromAuto ? 0.65 : 0.72);
-          const notes = ['C5', 'E5', 'G5', 'A5'];
-
+          const avoid = this.currentCategory ? [this.currentCategory.id] : [];
+          const winner = pickDistinctItem(MEMORY_CATEGORIES, avoid);
+          const mode = this.state.settings.drawSuspense || 'high';
+          const schedule = buildSuspenseSchedule(mode, 0.55);
+          const notes = ['C5', 'D5', 'E5', 'G5'];
           let lastId = null;
           let step = 0;
 
           const runStep = () => {
             if (step >= schedule.length) {
               this.currentCategory = winner;
+              this.isSpinningCategory = false;
+              if (btn) btn.disabled = false;
               if (iconEl) iconEl.textContent = winner.icon;
-              if (nameEl) {
-                nameEl.textContent = `หมวด: ${winner.name}`;
-                nameEl.classList.remove('roulette-step-pop');
-                void nameEl.offsetWidth;
-                nameEl.classList.add('roulette-step-pop');
-              }
+              if (nameEl) nameEl.textContent = winner.name;
               if (exEl) exEl.textContent = `ตัวอย่าง: ${winner.example}`;
               if (statusEl) statusEl.textContent = 'ได้หมวดแล้ว!';
               this.renderCategoryPills(null, winner.id);
               SoundEngine.playBoxPop();
-              if (btn) btn.disabled = false;
-              this.isSpinningCategory = false;
               return;
             }
-            const remaining = schedule.length - step;
-            const sample = pickDistinctItem(MEMORY_CATEGORIES, remaining === 1 ? [winner.id, lastId] : [lastId]);
+            const sample = pickDistinctItem(MEMORY_CATEGORIES, [lastId]);
             lastId = sample.id;
-
             if (iconEl) iconEl.textContent = sample.icon;
             if (nameEl) nameEl.textContent = sample.name;
+            if (exEl) exEl.textContent = `ตัวอย่าง: ${sample.example}`;
             this.renderCategoryPills(sample.id, null);
             SoundEngine.playTick(notes[step % notes.length]);
-
-            const delay = schedule[step];
             step += 1;
-            this.catTimer = setTimeout(runStep, delay);
+            this.catTimer = setTimeout(runStep, schedule[step - 1]);
           };
 
           runStep();
         },
 
         // -------------------------------------------------------------------
-        // SINGLE 3D DIE & 1-1 DUEL HELPER
+        // 3D SINGLE DIE & 1-1 DUEL HELPER (PENALTY #11)
         // -------------------------------------------------------------------
         clearDiceTimers() {
-          if (this.diceTimer) { clearTimeout(this.diceTimer); this.diceTimer = null; }
-          (this.diceStageTimers || []).forEach((t) => clearTimeout(t));
+          if (this.diceTimer) {
+            clearTimeout(this.diceTimer);
+            this.diceTimer = null;
+          }
+          if (Array.isArray(this.diceStageTimers)) {
+            this.diceStageTimers.forEach((t) => clearTimeout(t));
+          }
           this.diceStageTimers = [];
         },
 
         rollSingleDie() {
           if (this.isRollingDie) return;
-          this.isRollingDie = true;
           this.clearDiceTimers();
+          this.isRollingDie = true;
 
-          const btn = document.getElementById('btn-roll-die');
+          const rolledVal = secureRandomInt(6) + 1;
+          const isFast = this.diceSpeedMode === 'fast';
           const outer = document.getElementById('dice-stage-outer');
           const cube = document.getElementById('dice-cube');
           const shadow = document.getElementById('dice-shadow');
           const statusPill = document.getElementById('dice-status-pill');
           const valEl = document.getElementById('dice-result-value');
-          const banner = document.getElementById('duel-result-banner');
+          const rollBtn = document.getElementById('btn-roll-die');
 
-          if (btn) btn.disabled = true;
-          if (banner) banner.classList.add('hidden');
+          if (rollBtn) rollBtn.disabled = true;
           if (valEl) valEl.textContent = '?';
-          SoundEngine.ensureReady();
-
-          const result = secureRandomInt(6) + 1;
-          const target = DICE_FACE_ROT[result];
-          const isFast = this.diceSpeedMode === 'fast';
-
-          if (isFast) {
-            this.diceTurnsX += 360 * (2 + secureRandomInt(2));
-            this.diceTurnsY += 360 * (2 + secureRandomInt(2));
-          } else {
-            this.diceTurnsX += 360 * (4 + secureRandomInt(2));
-            this.diceTurnsY += 360 * (4 + secureRandomInt(2));
-          }
-
+          if (shadow) shadow.classList.add('rolling');
           if (outer) {
             outer.classList.remove('rolling-fast', 'rolling-suspense', 'dice-landed');
             void outer.offsetWidth;
             outer.classList.add(isFast ? 'rolling-fast' : 'rolling-suspense');
           }
-          if (shadow) shadow.classList.add('rolling');
-
-          const durationMs = isFast ? 780 : 3750;
-          if (cube) {
-            cube.style.transition = isFast
-              ? 'transform 0.78s cubic-bezier(0.22, 0.85, 0.30, 1)'
-              : 'transform 3.75s cubic-bezier(0.08, 0.88, 0.14, 1)';
-            cube.style.transform = `rotateX(${this.diceTurnsX + target.x}deg) rotateY(${this.diceTurnsY + target.y}deg)`;
-          }
-
           if (statusPill) {
+            statusPill.textContent = isFast ? 'กำลังทอยลูกเต๋า...' : 'กำลังทอยลุ้นเลข...';
             statusPill.classList.remove('hidden');
-            statusPill.textContent = isFast ? 'กำลังทอย...' : 'กำลังทอยลุ้นเลข...';
           }
 
-          if (isFast) {
-            [120, 260, 420].forEach((ms, i) => {
-              this.diceStageTimers.push(setTimeout(() => SoundEngine.playTick(i % 2 === 0 ? 'D5' : 'F5'), ms));
-            });
-          } else {
-            const notes = ['C5', 'D5', 'E5', 'G5'];
-            [110, 220, 340, 470, 620, 790, 990, 1230, 1520, 1880, 2320, 2860, 3360].forEach((ms, i) => {
-              this.diceStageTimers.push(setTimeout(() => {
-                if (ms >= 2700) SoundEngine.playHeartbeat();
-                else SoundEngine.playTick(notes[i % notes.length]);
-              }, ms));
-            });
-            this.diceStageTimers.push(setTimeout(() => {
-              if (statusPill) statusPill.textContent = 'กำลังจะหยุดแล้ว!! ลุ้นแต้มกัน...';
-            }, 1750));
-            this.diceStageTimers.push(setTimeout(() => {
-              if (statusPill) statusPill.textContent = 'ตึกตัก... ตึกตัก... เลขอะไรกันนะ!';
-            }, 2750));
-          }
+          SoundEngine.ensureReady();
 
-          this.diceTimer = setTimeout(() => {
-            this.diceValue = result;
-            this.diceHistory.unshift(result);
-            if (this.diceHistory.length > 10) this.diceHistory.length = 10;
+          const faceTarget = DICE_FACE_ROT[rolledVal] || DICE_FACE_ROT[1];
+          const spinsX = isFast ? 2 : 5;
+          const spinsY = isFast ? 2 : 6;
+          this.diceTurnsX += spinsX * 360;
+          this.diceTurnsY += spinsY * 360;
+          const finalX = this.diceTurnsX + faceTarget.x;
+          const finalY = this.diceTurnsY + faceTarget.y;
 
+          const finalize = () => {
+            this.diceValue = rolledVal;
+            this.diceHistory.unshift(rolledVal);
+            if (this.diceHistory.length > 12) this.diceHistory.length = 12;
+
+            this.isRollingDie = false;
+            if (rollBtn) rollBtn.disabled = false;
             if (outer) {
               outer.classList.remove('rolling-fast', 'rolling-suspense');
               void outer.offsetWidth;
@@ -4845,27 +5432,51 @@
             }
             if (shadow) shadow.classList.remove('rolling');
             if (statusPill) statusPill.classList.add('hidden');
-            if (valEl) {
-              valEl.textContent = String(result);
-              valEl.classList.remove('roulette-step-pop');
-              void valEl.offsetWidth;
-              valEl.classList.add('roulette-step-pop');
-            }
+            if (valEl) valEl.textContent = String(rolledVal);
 
             this.renderDiceHistory();
-            this.evaluateDuelOutcome(result);
+            if (this.duelOpen) this.evaluateDuelResult(rolledVal);
             SoundEngine.playDiceLand();
+          };
 
-            if (btn) btn.disabled = false;
-            this.isRollingDie = false;
-          }, durationMs);
+          if (cube) {
+            if (isFast) {
+              cube.style.transition = 'transform 0.78s cubic-bezier(0.22, 0.88, 0.28, 1)';
+              void cube.offsetWidth;
+              cube.style.transform = `rotateX(${finalX}deg) rotateY(${finalY}deg)`;
+              SoundEngine.playTick('G5');
+              this.diceTimer = setTimeout(finalize, 800);
+            } else {
+              const midX = finalX - 540 + 48;
+              const midY = finalY - 720 - 36;
+              cube.style.transition = 'transform 1.75s cubic-bezier(0.2, 0.8, 0.3, 1)';
+              void cube.offsetWidth;
+              cube.style.transform = `rotateX(${midX}deg) rotateY(${midY}deg)`;
+              SoundEngine.playTick('E5');
+
+              this.diceStageTimers.push(setTimeout(() => {
+                SoundEngine.playHeartbeat();
+                if (statusPill) statusPill.textContent = 'ใกล้หยุดแล้ว ลุ้นแต้ม!';
+                cube.style.transition = 'transform 1.95s cubic-bezier(0.12, 0.92, 0.18, 1)';
+                cube.style.transform = `rotateX(${finalX}deg) rotateY(${finalY}deg)`;
+              }, 1760));
+
+              this.diceTimer = setTimeout(finalize, 3760);
+            }
+          } else {
+            this.diceTimer = setTimeout(finalize, isFast ? 500 : 1200);
+          }
         },
 
         renderDiceHistory() {
           const strip = document.getElementById('dice-history-strip');
           if (!strip) return;
-          strip.innerHTML = this.diceHistory.map((v, i) => `
-            <span class="w-7 h-7 rounded-lg font-display font-bold text-xs flex items-center justify-center border ${i === 0 ? 'bg-gradient-to-br from-[#F4C95D] to-[#D4AF37] text-[#2A070C] border-[#FCE79A] shadow-sm' : 'bg-[#19060C] text-[#D5B8BC] border-[#D4AF37]/40'}">
+          if (this.diceHistory.length === 0) {
+            strip.innerHTML = '';
+            return;
+          }
+          strip.innerHTML = this.diceHistory.map((v, idx) => `
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-display font-bold text-xs border ${idx === 0 ? 'bg-gradient-to-br from-[#F6D87B] to-[#D4AF37] border-[#FFF8EB] text-[#2A070C] shadow' : 'bg-[#19060C] border-[#D4AF37]/40 text-[#FDE68A]'}">
               ${v}
             </span>
           `).join('');
@@ -4877,79 +5488,95 @@
           const valEl = document.getElementById('dice-result-value');
           if (valEl) valEl.textContent = '-';
           this.renderDiceHistory();
-          document.getElementById('duel-result-banner')?.classList.add('hidden');
+          const banner = document.getElementById('duel-result-banner');
+          if (banner) banner.classList.add('hidden');
           this.showToast('ล้างประวัติลูกเต๋าแล้ว', 'info');
         },
 
-        setDuelMode(open) {
-          this.duelOpen = Boolean(open);
-          document.getElementById('duel-panel')?.classList.toggle('hidden', !this.duelOpen);
-        },
-
         toggleDuelMode() {
-          this.setDuelMode(!this.duelOpen);
-        },
-
-        resetDuelGuesses() {
-          this.duelGuessA = null;
-          this.duelGuessB = null;
-          document.getElementById('duel-result-banner')?.classList.add('hidden');
-          this.renderDuelButtons();
-        },
-
-        selectDuelGuess(player, num) {
-          if (player === 'A') {
-            if (this.duelGuessB === num) return;
-            this.duelGuessA = this.duelGuessA === num ? null : num;
-          } else {
-            if (this.duelGuessA === num) return;
-            this.duelGuessB = this.duelGuessB === num ? null : num;
+          this.duelOpen = !this.duelOpen;
+          const panel = document.getElementById('duel-panel');
+          const btn = document.getElementById('btn-toggle-duel');
+          if (panel) panel.classList.toggle('hidden', !this.duelOpen);
+          if (btn) {
+            btn.className = this.duelOpen
+              ? 'px-3 py-1 rounded-full bg-gradient-to-r from-[#DC2626] to-[#991B1B] border border-[#F4C95D] text-[#FFF8EB] font-bold flex items-center gap-1.5 transition'
+              : 'px-3 py-1 rounded-full bg-[#3A121D] hover:bg-[#521728] border border-[#F4C95D]/50 text-[#FDE68A] font-bold flex items-center gap-1.5 transition';
           }
-          document.getElementById('duel-result-banner')?.classList.add('hidden');
           this.renderDuelButtons();
         },
 
         renderDuelButtons() {
-          const labelA = document.getElementById('duel-label-a');
-          const labelB = document.getElementById('duel-label-b');
           const wrapA = document.getElementById('duel-btns-a');
           const wrapB = document.getElementById('duel-btns-b');
+          const labelA = document.getElementById('duel-label-a');
+          const labelB = document.getElementById('duel-label-b');
           if (labelA) labelA.textContent = this.duelGuessA ? `เลข ${this.duelGuessA}` : 'ยังไม่เลือก';
           if (labelB) labelB.textContent = this.duelGuessB ? `เลข ${this.duelGuessB}` : 'ยังไม่เลือก';
 
           if (wrapA) {
             wrapA.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
-              const active = this.duelGuessA === n;
-              const disabled = this.duelGuessB === n;
-              return `<button type="button" ${disabled ? 'disabled' : ''} onclick="App.selectDuelGuess('A', ${n})" class="duel-num-btn h-9 rounded-xl font-display font-bold text-sm border ${active ? 'bg-[#E11D48] text-[#FFF8EB] border-[#F4C95D] shadow' : 'bg-[#260C14] text-[#FAF0DC] border-[#D4AF37]/40 hover:border-[#F4C95D]'}">${n}</button>`;
+              const selected = this.duelGuessA === n;
+              const taken = this.duelGuessB === n;
+              const cls = selected
+                ? 'bg-gradient-to-br from-[#E11D48] to-[#991B1B] border-[#FCE79A] text-white shadow'
+                : 'bg-[#280B14] border-[#D4AF37]/40 text-[#FAF0DC] hover:border-[#F4C95D]';
+              return `<button type="button" ${taken ? 'disabled' : ''} onclick="App.setDuelGuess('A', ${n})" class="duel-num-btn py-2 rounded-xl border font-display font-bold text-sm ${cls}">${n}</button>`;
             }).join('');
           }
+
           if (wrapB) {
             wrapB.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
-              const active = this.duelGuessB === n;
-              const disabled = this.duelGuessA === n;
-              return `<button type="button" ${disabled ? 'disabled' : ''} onclick="App.selectDuelGuess('B', ${n})" class="duel-num-btn h-9 rounded-xl font-display font-bold text-sm border ${active ? 'bg-[#D4AF37] text-[#2A070C] border-[#FCE79A] shadow' : 'bg-[#260C14] text-[#FAF0DC] border-[#D4AF37]/40 hover:border-[#F4C95D]'}">${n}</button>`;
+              const selected = this.duelGuessB === n;
+              const taken = this.duelGuessA === n;
+              const cls = selected
+                ? 'bg-gradient-to-br from-[#F6D87B] to-[#D4AF37] border-[#FFF8EB] text-[#2A070C] shadow'
+                : 'bg-[#280B14] border-[#D4AF37]/40 text-[#FAF0DC] hover:border-[#F4C95D]';
+              return `<button type="button" ${taken ? 'disabled' : ''} onclick="App.setDuelGuess('B', ${n})" class="duel-num-btn py-2 rounded-xl border font-display font-bold text-sm ${cls}">${n}</button>`;
             }).join('');
           }
         },
 
-        evaluateDuelOutcome(roll) {
-          const banner = document.getElementById('duel-result-banner');
-          if (!banner || !this.duelOpen || !this.duelGuessA || !this.duelGuessB) return;
-
-          const distA = Math.abs(roll - this.duelGuessA);
-          const distB = Math.abs(roll - this.duelGuessB);
-
-          banner.classList.remove('hidden');
-          if (distA === distB) {
-            banner.className = 'rounded-2xl px-4 py-3 text-center text-sm font-display font-bold bg-[#38141E] border-2 border-[#F4C95D] text-[#FDE68A]';
-            banner.textContent = `ออก ${roll}! ห่างเท่ากันเป๊ะ (${distA} แต้ม) → โดนคู่เลย! (ดื่มคนละ 1 ช็อต หรือ ทาแป้งคนละ 1 จุด)`;
-          } else if (distA < distB) {
-            banner.className = 'rounded-2xl px-4 py-3 text-center text-sm font-display font-bold bg-rose-950/85 border-2 border-[#FB7185] text-rose-100';
-            banner.textContent = `ออก ${roll}! คนที่ 1 (ทาย ${this.duelGuessA}) ใกล้กว่า → คนที่ 1 โดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)`;
+        setDuelGuess(player, num) {
+          const n = Number(num);
+          if (n < 1 || n > 6) return;
+          if (player === 'A') {
+            if (this.duelGuessB === n) return;
+            this.duelGuessA = this.duelGuessA === n ? null : n;
           } else {
-            banner.className = 'rounded-2xl px-4 py-3 text-center text-sm font-display font-bold bg-[#3D220A] border-2 border-[#F4C95D] text-[#FDE68A]';
-            banner.textContent = `ออก ${roll}! คนที่ 2 (ทาย ${this.duelGuessB}) ใกล้กว่า → คนที่ 2 โดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)`;
+            if (this.duelGuessA === n) return;
+            this.duelGuessB = this.duelGuessB === n ? null : n;
+          }
+          this.renderDuelButtons();
+          const banner = document.getElementById('duel-result-banner');
+          if (banner) banner.classList.add('hidden');
+        },
+
+        resetDuelGuesses() {
+          this.duelGuessA = null;
+          this.duelGuessB = null;
+          this.renderDuelButtons();
+          const banner = document.getElementById('duel-result-banner');
+          if (banner) banner.classList.add('hidden');
+        },
+
+        evaluateDuelResult(rolledVal) {
+          const banner = document.getElementById('duel-result-banner');
+          if (!banner || !this.duelGuessA || !this.duelGuessB) return;
+
+          const distA = Math.abs(rolledVal - this.duelGuessA);
+          const distB = Math.abs(rolledVal - this.duelGuessB);
+          banner.classList.remove('hidden');
+
+          if (distA < distB) {
+            banner.className = 'rounded-2xl px-4 py-3 text-center text-sm font-display font-bold bg-rose-950/90 border border-rose-400/70 text-rose-100';
+            banner.textContent = `ออก ${rolledVal}! คนที่ 1 (เลือก ${this.duelGuessA}) ใกล้เคียงสุด — คนที่ 1 โดน!`;
+          } else if (distB < distA) {
+            banner.className = 'rounded-2xl px-4 py-3 text-center text-sm font-display font-bold bg-amber-950/90 border border-[#F4C95D]/80 text-[#FDE68A]';
+            banner.textContent = `ออก ${rolledVal}! คนที่ 2 (เลือก ${this.duelGuessB}) ใกล้เคียงสุด — คนที่ 2 โดน!`;
+          } else {
+            banner.className = 'rounded-2xl px-4 py-3 text-center text-sm font-display font-bold bg-gradient-to-r from-[#7F1D1D] to-[#92400E] border border-[#FCE79A] text-[#FFF8EB]';
+            banner.textContent = `ออก ${rolledVal}! ห่างเท่ากันเป๊ะ (${distA} แต้ม) — โดนคู่!`;
           }
         },
 
