@@ -745,114 +745,108 @@
   <main class="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-5 pt-4 pb-10">
 
     <!-- ─────────────────────────────────────────────────────────────────── -->
-    <!-- VIEW 1: MAIN STAGE                                                  -->
+    <!-- VIEW 1: MAIN STAGE (3-Column Festive Dashboard & 3D Tree Roulette)  -->
     <!-- ─────────────────────────────────────────────────────────────────── -->
     <div id="view-main" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-      <!-- LEFT COLUMN: PARTICIPANTS LIST -->
-      <aside class="lg:col-span-3 glass-card rounded-3xl p-4 flex flex-col gap-3 order-2 lg:order-1">
+      <!-- Left Column: Participants List & Filters -->
+      <aside class="lg:col-span-3 order-2 lg:order-1 glass-card rounded-3xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#991B1B] border border-[#F4C95D]/80 flex items-center justify-center text-[#FDE68A] shadow">
-              <i class="fa-solid fa-users text-sm"></i>
-            </div>
+            <span class="w-9 h-9 rounded-xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] border border-[#F4C95D]/75 flex items-center justify-center text-[#FDE68A] shadow-sm">
+              <i class="fa-solid fa-users"></i>
+            </span>
             <div class="min-w-0">
-              <h2 class="font-display font-bold text-sm sm:text-base text-[#FAF0DC] truncate">เพื่อนที่ส่งคำอวยพร</h2>
-              <p class="text-[11px] text-[#D5B8BC]">
-                ทั้งหมด <span id="stat-total-inline" class="text-[#FDE68A] font-bold">0</span> คน · รอเปิด <span id="stat-waiting-inline" class="text-[#FB7185] font-bold">0</span> คน
+              <h2 class="font-display font-bold text-sm sm:text-base text-[#FDE68A] leading-tight truncate">เพื่อนที่ส่งคำอวยพร</h2>
+              <p class="text-[10px] sm:text-[11px] text-[#D5B8BC] truncate">
+                ทั้งหมด <strong id="stat-total-inline" class="text-[#FAF0DC]">0</strong> คน · รอเปิด <strong id="stat-waiting-inline" class="text-[#F4C95D]">0</strong> คน
               </p>
             </div>
           </div>
-          <button type="button" onclick="App.switchView('submit')" class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#DC2626] to-[#991B1B] hover:brightness-110 border border-[#F4C95D] text-white flex items-center justify-center transition shrink-0 shadow-sm" title="ส่งคำอวยพรใหม่">
-            <i class="fa-solid fa-plus text-xs"></i>
+          <button type="button" onclick="App.switchView('submit')" class="w-9 h-9 rounded-full shrink-0 bg-gradient-to-br from-[#E11D48] to-[#991B1B] hover:brightness-110 border border-[#F4C95D] text-[#FFF8EB] flex items-center justify-center shadow transition" title="เพิ่มคำอวยพร">
+            <i class="fa-solid fa-plus text-sm"></i>
           </button>
         </div>
 
         <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#D4AF37] text-xs"></i>
-          <input id="participant-search" type="text" oninput="App.handleSearch(this.value)" placeholder="ค้นหาชื่อเพื่อน..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-[#19060C] border border-[#D4AF37]/40 focus:border-[#F4C95D] focus:outline-none text-xs sm:text-sm text-[#FAF0DC] placeholder:text-[#A38488]" />
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#D5B8BC]"></i>
+          <input type="text" oninput="App.handleSearch(this.value)" placeholder="ค้นหาชื่อเพื่อน..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#19060C] border border-[#D4AF37]/40 focus:border-[#F4C95D] focus:outline-none text-xs sm:text-sm text-[#FAF0DC] placeholder:text-[#9D7E82]" />
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#19060C] border border-[#D4AF37]/35 text-xs font-semibold">
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#19060C] border border-[#D4AF37]/30 text-[11px] font-bold">
           <button type="button" id="filter-all" onclick="App.setFilter('all')" class="py-1.5 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#991B1B] text-[#FFF8EB] shadow-sm transition">ทั้งหมด</button>
           <button type="button" id="filter-waiting" onclick="App.setFilter('waiting')" class="py-1.5 rounded-lg text-[#E2C6CA] hover:bg-[#FDE68A]/10 transition">รอเปิด</button>
           <button type="button" id="filter-opened" onclick="App.setFilter('opened')" class="py-1.5 rounded-lg text-[#E2C6CA] hover:bg-[#FDE68A]/10 transition">เปิดแล้ว</button>
         </div>
 
-        <!-- Scrollable List -->
-        <div id="participants-list" class="custom-scroll overflow-y-auto max-h-[340px] lg:max-h-[420px] space-y-2 pr-0.5"></div>
+        <div id="participants-list" class="max-h-[300px] lg:max-h-[420px] overflow-y-auto custom-scroll space-y-2 pr-1"></div>
 
-        <!-- Left Footer Buttons -->
-        <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-[#D4AF37]/25">
-          <button type="button" onclick="App.openManageModal()" class="btn-secondary-festive py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="App.openManageModal()" class="btn-secondary-festive py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-pen-to-square text-[#F4C95D]"></i><span>จัดการรายชื่อ</span>
           </button>
-          <button type="button" onclick="App.switchView('submit')" class="btn-neon-gradient py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border">
+          <button type="button" onclick="App.switchView('submit')" class="btn-neon-gradient py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-envelope text-[#FDE68A]"></i><span>ส่งคำอวยพร</span>
           </button>
         </div>
       </aside>
 
-      <!-- CENTER COLUMN: COUNTDOWN + 3D/4D TREE + DRAW BUTTON -->
-      <section class="lg:col-span-6 flex flex-col gap-3 order-1 lg:order-2">
-
+      <!-- Center Column: Countdown Banner, Controls, 3D Stage & Primary CTA -->
+      <section class="lg:col-span-6 order-1 lg:order-2 space-y-3">
         <!-- Countdown Banner -->
         <div class="glass-card rounded-3xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-10 h-10 rounded-xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#991B1B] border-2 border-[#F4C95D] flex items-center justify-center text-[#FDE68A] text-base shadow">
+            <span class="w-10 h-10 rounded-2xl shrink-0 bg-gradient-to-br from-[#F59E0B] to-[#B91C1C] border border-[#FCE79A] flex items-center justify-center text-[#FFF8EB] text-lg shadow">
               <i class="fa-solid fa-champagne-glasses"></i>
             </span>
             <div class="min-w-0">
-              <div class="text-[11px] font-medium text-[#D5B8BC]">นับถอยหลังสู่ปีใหม่</div>
-              <div id="countdown-subtitle" class="font-display font-extrabold text-sm sm:text-base text-[#FDE68A] truncate">
-                HAPPY NEW YEAR 2027
-              </div>
+              <div class="text-[11px] text-[#D5B8BC] font-medium">นับถอยหลังสู่ปีใหม่</div>
+              <div id="countdown-subtitle" class="font-display font-extrabold text-sm sm:text-base text-[#FDE68A] tracking-wide truncate">HAPPY NEW YEAR 2027</div>
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <div class="countdown-box rounded-xl px-2 sm:px-2.5 py-1.5 text-center min-w-[44px] sm:min-w-[52px]">
-              <div id="cd-days" class="font-display font-extrabold text-base sm:text-lg text-[#FDE68A] leading-none tabular-nums">00</div>
-              <div class="text-[9px] font-semibold text-[#D5B8BC] mt-1">วัน</div>
+          <div class="flex items-center gap-1.5 sm:gap-2 mx-auto sm:mx-0">
+            <div class="countdown-box rounded-xl px-2.5 sm:px-3 py-1.5 text-center min-w-[46px] sm:min-w-[54px]">
+              <div id="cd-days" class="font-display font-extrabold text-base sm:text-xl text-[#FDE68A] tabular-nums leading-none">00</div>
+              <div class="text-[9px] text-[#D5B8BC] mt-1">วัน</div>
             </div>
-            <span class="text-[#F4C95D] font-bold text-sm">:</span>
-            <div class="countdown-box rounded-xl px-2 sm:px-2.5 py-1.5 text-center min-w-[44px] sm:min-w-[52px]">
-              <div id="cd-hours" class="font-display font-extrabold text-base sm:text-lg text-[#FDE68A] leading-none tabular-nums">00</div>
-              <div class="text-[9px] font-semibold text-[#D5B8BC] mt-1">ชม.</div>
+            <span class="text-[#F4C95D] font-bold">:</span>
+            <div class="countdown-box rounded-xl px-2.5 sm:px-3 py-1.5 text-center min-w-[46px] sm:min-w-[54px]">
+              <div id="cd-hours" class="font-display font-extrabold text-base sm:text-xl text-[#FDE68A] tabular-nums leading-none">00</div>
+              <div class="text-[9px] text-[#D5B8BC] mt-1">ชม.</div>
             </div>
-            <span class="text-[#F4C95D] font-bold text-sm">:</span>
-            <div class="countdown-box rounded-xl px-2 sm:px-2.5 py-1.5 text-center min-w-[44px] sm:min-w-[52px]">
-              <div id="cd-mins" class="font-display font-extrabold text-base sm:text-lg text-[#FDE68A] leading-none tabular-nums">00</div>
-              <div class="text-[9px] font-semibold text-[#D5B8BC] mt-1">นาที</div>
+            <span class="text-[#F4C95D] font-bold">:</span>
+            <div class="countdown-box rounded-xl px-2.5 sm:px-3 py-1.5 text-center min-w-[46px] sm:min-w-[54px]">
+              <div id="cd-mins" class="font-display font-extrabold text-base sm:text-xl text-[#FDE68A] tabular-nums leading-none">00</div>
+              <div class="text-[9px] text-[#D5B8BC] mt-1">นาที</div>
             </div>
-            <span class="text-[#F4C95D] font-bold text-sm">:</span>
-            <div class="countdown-box rounded-xl px-2 sm:px-2.5 py-1.5 text-center min-w-[44px] sm:min-w-[52px]">
-              <div id="cd-secs" class="font-display font-extrabold text-base sm:text-lg text-[#FDE68A] leading-none tabular-nums">00</div>
-              <div class="text-[9px] font-semibold text-[#D5B8BC] mt-1">วินาที</div>
+            <span class="text-[#F4C95D] font-bold">:</span>
+            <div class="countdown-box rounded-xl px-2.5 sm:px-3 py-1.5 text-center min-w-[46px] sm:min-w-[54px]">
+              <div id="cd-secs" class="font-display font-extrabold text-base sm:text-xl text-[#FDE68A] tabular-nums leading-none">00</div>
+              <div class="text-[9px] text-[#D5B8BC] mt-1">วินาที</div>
             </div>
           </div>
         </div>
 
-        <!-- Concise rule, stage backdrop & speed mode badges -->
-        <div class="flex flex-wrap items-center justify-center gap-2 z-10">
-          <div class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[#240B13]/90 border border-[#D4AF37]/40 text-[#FAF0DC] flex items-center gap-1.5 shadow-sm">
-            <i class="fa-solid fa-lock text-[#F4C95D] text-[10px]"></i>
-            <span>ซ่อนคำอวยพรไว้ รอลุ้นเปิดพร้อมกัน</span>
-          </div>
-          <div id="repeat-rule-badge" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#240B13]/90 border border-[#D4AF37]/40 text-[#FDE68A] flex items-center gap-1.5 shadow-sm">
-            <i class="fa-solid fa-shield-halved text-[#F4C95D]"></i>
-            <span>ไม่สุ่มซ้ำ</span>
-          </div>
-          <button type="button" id="btn-toggle-orbits" onclick="App.toggleOrbitChars()" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#2F0F19] hover:bg-[#471625] border border-[#D4AF37]/55 text-[#FBE9BE] flex items-center gap-1.5 transition shadow-sm" title="เปิด/ปิดรูปและชื่อรอบต้นไม้">
-            <i class="fa-solid fa-wand-magic-sparkles text-[#FB7185]"></i>
-            <span>รูปรอบต้นไม้</span>
+        <!-- Stage Rules & Theme Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <span class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[#2B0D16]/90 border border-[#D4AF37]/45 text-[#FDE68A] flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-[#F4C95D]"></i><span>ซ่อนคำอวยพรไว้ รอลุ้นเปิดพร้อมกัน</span>
+          </span>
+          <span id="repeat-rule-badge" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[#2B0D16]/90 border border-[#D4AF37]/45 text-[#FDE68A] flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-[#F4C95D]"></i><span>ไม่สุ่มซ้ำ</span>
+          </span>
+          <button id="btn-toggle-orbits" type="button" onclick="App.toggleOrbitChars()" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#2F0F19] hover:bg-[#471625] border border-[#D4AF37]/55 text-[#FBE9BE] flex items-center gap-1.5 transition shadow-sm">
+            <i class="fa-solid fa-wand-magic-sparkles text-[#F4C95D]"></i><span>รูปรอบต้นไม้</span>
           </button>
-          <button type="button" id="btn-stage-theme" onclick="App.toggleStageTheme()" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#7F1D1D] to-[#B91C1C] hover:brightness-110 border border-[#F4C95D] text-[#FFF8EB] flex items-center gap-1.5 transition shadow-sm" title="สลับสีพื้นหลังตู้ต้นไม้ 3D/4D">
-            <i class="fa-solid fa-gem text-[#FDE68A]"></i>
-            <span>เวทีแดงกำมะหยี่</span>
+          <button id="btn-stage-theme" type="button" onclick="App.toggleStageTheme()" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#7F1D1D] to-[#B91C1C] hover:brightness-110 border border-[#F4C95D] text-[#FFF8EB] flex items-center gap-1.5 transition shadow-sm">
+            <i class="fa-solid fa-gem text-[#FDE68A]"></i><span>เวทีแดงกำมะหยี่</span>
           </button>
-          <div class="speed-toggle-wrap" role="group" aria-label="ความเร็วการสุ่ม">
+        </div>
+
+        <!-- Draw Speed Segmented Control -->
+        <div class="flex items-center justify-center">
+          <div class="speed-toggle-wrap" role="group" aria-label="ปรับโหมดความเร็วการสุ่ม">
             <button id="draw-speed-fast-main" type="button" onclick="App.setDrawSpeed('fast')" class="speed-pill-btn">
               <i class="fa-solid fa-bolt mr-1"></i>แบบไว
             </button>
@@ -862,90 +856,78 @@
           </div>
         </div>
 
-        <!-- 3D / 4D Interactive Luxury Tree Showcase Dome -->
-        <div id="tree-stage-card" class="relative rounded-3xl overflow-hidden h-[365px] sm:h-[445px]">
+        <!-- 3D / 4D Tree Stage Showcase -->
+        <div id="tree-stage-card" class="relative rounded-3xl overflow-hidden h-[340px] sm:h-[400px] lg:h-[430px] select-none">
+          <span class="absolute top-3 left-3 z-10 w-8 h-8 rounded-full bg-[#1D060B]/80 border border-[#F4C95D]/50 text-[#FDE047] flex items-center justify-center pointer-events-none">
+            <i class="fa-solid fa-star text-xs"></i>
+          </span>
+          <button type="button" onclick="App.resetTreeCamera()" class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-[#1D060B]/85 hover:bg-[#3A121D] border border-[#F4C95D]/60 text-[#FDE68A] text-[11px] font-bold flex items-center gap-1.5 shadow transition">
+            <i class="fa-solid fa-rotate-right"></i><span>รีเซ็ตมุม</span>
+          </button>
+
           <div id="stage-halo" class="stage-halo"></div>
           <div id="three-canvas-wrap" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+          <div id="orbit-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-[5]"></div>
 
-          <!-- Decorative corner star -->
-          <span class="absolute top-3.5 left-4 text-[#FDE047] text-base pointer-events-none select-none opacity-85"><i class="fa-solid fa-star"></i></span>
-          <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
-            <button type="button" onclick="App.resetTreeCamera()" class="px-2.5 py-1 rounded-full bg-black/45 hover:bg-black/65 border border-[#F4C95D]/60 text-[#FDE68A] text-[10px] font-semibold backdrop-blur-sm transition" title="รีเซ็ตมุมกล้องต้นไม้">
-              <i class="fa-solid fa-arrows-rotate mr-1"></i>รีเซ็ตมุม
-            </button>
+          <div id="orbit-tooltip" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-full bg-[#1D060B]/95 border border-[#F4C95D]/80 text-[#FAF0DC] text-xs font-bold flex items-center gap-2 shadow-xl pointer-events-none whitespace-nowrap"></div>
+
+          <!-- High-Contrast Roulette Draw Overlay -->
+          <div id="roulette-overlay" class="hidden absolute inset-0 z-20 flex items-center justify-center p-4">
+            <div id="roulette-card" class="roulette-card w-full max-w-sm rounded-3xl border-2 p-5 sm:p-6 text-center space-y-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#3A121D] border border-[#F4C95D]/65 text-[#FDE68A] text-xs font-bold">
+                <i id="roulette-icon" class="fa-solid fa-spinner fa-spin text-[#FB7185]"></i>
+                <span id="roulette-label">กำลังสุ่มชื่อผู้โชคดี...</span>
+              </div>
+
+              <div id="roulette-avatar" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full overflow-hidden bg-[#19060C] border-4 border-[#F4C95D] flex items-center justify-center text-3xl text-[#FDE68A] shadow-2xl">
+                <i class="fa-solid fa-gift"></i>
+              </div>
+
+              <div id="roulette-name" class="font-display font-extrabold text-2xl sm:text-3xl leading-snug break-words min-h-[38px]">-</div>
+              <p id="roulette-dept" class="text-xs sm:text-sm">คำอวยพรยังซ่อนอยู่ เตรียมลุ้น!</p>
+
+              <div class="w-full h-2.5 rounded-full bg-[#140509] border border-[#D4AF37]/45 overflow-hidden">
+                <div id="roulette-progress-bar" class="h-full bg-gradient-to-r from-[#F4C95D] via-[#DC2626] to-[#FB7185] w-0 transition-[width] duration-75"></div>
+              </div>
+            </div>
           </div>
 
-          <!-- Orbiting participant photo avatars layer -->
-          <div id="orbit-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
-
-          <!-- Orbit chip tooltip -->
-          <div id="orbit-tooltip" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-[#24070D]/95 border border-[#F4C95D] text-xs font-semibold text-[#FAF0DC] shadow-lg flex items-center gap-2 pointer-events-none"></div>
-
           <!-- Stage base badge -->
-          <div class="absolute bottom-11 left-1/2 -translate-x-1/2 pointer-events-none z-10 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#5E111B]/95 via-[#991B1B]/95 to-[#5E111B]/95 border-2 border-[#F4C95D] text-[#FFF3C4] font-display font-extrabold text-[11px] sm:text-xs tracking-wider shadow-xl whitespace-nowrap max-w-[92%] truncate">
+          <div class="absolute bottom-11 left-1/2 -translate-x-1/2 pointer-events-none z-10 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#5E111B]/95 via-[#991B1B]/95 to-[#5E111B]/95 border-2 border-[#F4C95D] text-[#FFF3C4] font-display font-extrabold text-[11px] sm:text-xs tracking-wider shadow-xl whitespace-nowrap">
             ✦ <span id="stage-base-text">HAPPY NEW YEAR 2027</span> ✦
           </div>
 
           <!-- Subtle controls hint & live status pill -->
           <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none z-10">
-            <span id="stage-hint-pill" class="text-[10px] sm:text-[11px] text-[#F5E6C8] bg-[#1D060B]/80 px-2.5 py-1 rounded-full border border-[#F4C95D]/45 backdrop-blur-sm truncate min-w-0">
+            <span id="stage-hint-pill" class="text-[10px] sm:text-[11px] text-[#F5E6C8] bg-[#1D060B]/85 px-2.5 py-1 rounded-full border border-[#F4C95D]/45 backdrop-blur-sm truncate">
               <i class="fa-regular fa-hand-pointer mr-1 text-[#FDE047]"></i>ลากหมุน 3D · เลื่อนซูม · แตะรูปเพื่อน
             </span>
             <span id="stage-status-pill" class="text-[10px] sm:text-[11px] font-bold text-[#FFF8EB] bg-[#7F1D1D]/90 px-3 py-1 rounded-full border border-[#F4C95D]/70 shadow shrink-0 whitespace-nowrap">
               พร้อมสุ่มคำอวยพร
             </span>
           </div>
-
-          <!-- Secret Name Roulette Overlay (solid RGBA styles prevent glare & Tailwind v3 opacity bugs) -->
-          <div id="roulette-overlay" class="hidden absolute inset-0 z-30 flex items-center justify-center p-4">
-            <div id="roulette-card" class="roulette-card w-full max-w-sm rounded-3xl border-2 border-[#D4AF37] px-6 py-6 text-center space-y-3 transition-transform duration-150 shadow-2xl">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3A121D] border border-[#F4C95D]/60 text-xs font-bold text-[#FDE68A]">
-                <i id="roulette-icon" class="fa-solid fa-spinner fa-spin text-[#FB7185]"></i>
-                <span id="roulette-label">กำลังสุ่มชื่อผู้โชคดี...</span>
-              </div>
-              <div id="roulette-avatar" class="w-24 h-24 mx-auto rounded-full overflow-hidden bg-[#19060C] border-4 border-[#F4C95D] flex items-center justify-center text-3xl text-[#FDE68A] shadow-xl">
-                <i class="fa-solid fa-gift"></i>
-              </div>
-              <div id="roulette-name" class="font-display font-extrabold text-2xl sm:text-3xl leading-snug py-0.5 break-words">
-                ...
-              </div>
-              <div id="roulette-dept" class="text-xs">คำอวยพรยังซ่อนอยู่ เตรียมลุ้น!</div>
-              <div class="w-full h-2.5 rounded-full bg-[#15050A] overflow-hidden border border-[#D4AF37]/40">
-                <div id="roulette-progress-bar" class="h-full bg-gradient-to-r from-[#F4C95D] via-[#DC2626] to-[#FB7185] w-0"></div>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Primary Action Buttons -->
-        <div class="flex flex-col items-center gap-2.5 pt-1">
-          <button type="button" id="btn-draw" onclick="App.startDraw()" class="btn-neon-gradient w-full max-w-sm py-3.5 sm:py-4 px-6 rounded-full font-display font-extrabold text-lg sm:text-xl flex items-center justify-center gap-2.5">
-            <i class="fa-solid fa-envelope-open-text text-[#FDE68A]"></i>
-            <span>สุ่มเปิดคำอวยพร</span>
+        <!-- Primary Draw CTA & Quick Mode Shortcuts -->
+        <div class="space-y-2.5">
+          <button type="button" id="btn-draw" onclick="App.startDraw()" class="btn-neon-gradient w-full py-3.5 sm:py-4 px-8 rounded-full font-display font-extrabold text-lg sm:text-xl flex items-center justify-center gap-2.5">
+            <i class="fa-solid fa-envelope text-[#FDE68A]"></i><span>รอเพื่อนส่งคำอวยพร...</span>
           </button>
 
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" onclick="App.openManageModal()" class="btn-secondary-festive px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-users-gear text-[#F4C95D]"></i><span>จัดการรายชื่อ</span>
-            </button>
-            <button type="button" onclick="App.openOpenedModal()" class="btn-secondary-festive px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-heart text-[#FB7185]"></i>
-              <span>ที่เปิดอ่านแล้ว</span>
-              <span id="btn-opened-badge" class="px-2 py-0.5 rounded-full bg-[#B91C1C] text-[#FFF8EB] text-[10px] font-extrabold tabular-nums">0</span>
-            </button>
-            <button type="button" onclick="App.switchView('penalty')" class="btn-electric-blue px-4 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5">
-              <i class="fa-solid fa-dice text-[#2A070C]"></i><span>หน้าบทลงโทษ</span>
+            <button type="button" onclick="App.switchView('penalty')" class="btn-secondary-festive px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-dice text-[#F4C95D]"></i><span>บทลงโทษ &amp; เต๋า 3D</span>
             </button>
             <button type="button" onclick="App.switchView('deeptalk')" class="btn-secondary-festive px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
-              <i class="fa-solid fa-comments text-[#F4C95D]"></i><span>Deep Talk</span>
+              <i class="fa-solid fa-comments text-[#F4C95D]"></i><span>Deep Talk (27 ข้อ)</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT COLUMN: QR CODE & STATUS -->
-      <aside class="lg:col-span-3 flex flex-col gap-4 order-3">
-        <!-- QR Card -->
+      <!-- Right Column: QR Code Card & Wish Status Card -->
+      <aside class="lg:col-span-3 order-3 space-y-4">
+        <!-- QR Code Card -->
         <div class="glass-card rounded-3xl p-4 text-center space-y-3">
           <div>
             <h2 class="font-display font-bold text-sm sm:text-base text-[#FDE68A] flex items-center justify-center gap-1.5">
@@ -954,66 +936,58 @@
             <p class="text-[11px] text-[#D5B8BC] mt-0.5">ให้เพื่อนสแกนด้วยมือถือเพื่อส่งรูปและคำอวยพรปีใหม่</p>
           </div>
 
-          <!-- Soft warm-parchment QR zone (keeps camera scannability high without glare) -->
-          <div class="relative mx-auto w-[176px] h-[176px] bg-[#EFE6D5] rounded-2xl p-2.5 border-2 border-[#D4AF37]/80 shadow-lg flex items-center justify-center">
-            <div id="qr-container" class="w-full h-full flex items-center justify-center"></div>
-            <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
-              <div class="w-9 h-9 rounded-full bg-[#2B0D16] shadow-md border-2 border-[#F4C95D] flex items-center justify-center text-[#FDE68A] text-sm">
-                <i class="fa-solid fa-envelope-open-text"></i>
-              </div>
-            </div>
-          </div>
+          <div id="qr-container" class="w-[168px] h-[168px] mx-auto rounded-2xl bg-[#EFE6D5] border-2 border-[#D4AF37] p-2 flex items-center justify-center shadow-lg"></div>
 
-          <div id="qr-url-preview" class="px-3 py-1.5 rounded-full bg-[#19060C] border border-[#D4AF37]/40 text-[10px] text-[#F5DEC4] truncate font-mono font-semibold">
-            -
-          </div>
+          <div id="qr-url-preview" class="text-[10px] text-[#D5B8BC] font-mono truncate px-2.5 py-1.5 rounded-lg bg-[#19060C] border border-[#D4AF37]/30">-</div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="App.copySubmitUrl()" class="btn-electric-blue py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <button type="button" onclick="App.copySubmitUrl()" class="btn-electric-blue py-2 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap">
               <i class="fa-solid fa-copy"></i><span>คัดลอกลิงก์</span>
             </button>
-            <button type="button" onclick="App.switchView('submit')" class="btn-neon-gradient py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border">
-              <i class="fa-solid fa-pen text-[#FDE68A]"></i><span>เขียนคำอวยพร</span>
+            <button type="button" onclick="App.switchView('submit')" class="btn-neon-gradient py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i class="fa-solid fa-pen-nib text-[#FDE68A]"></i><span>เขียนคำอวยพร</span>
             </button>
           </div>
-
-          <button type="button" onclick="App.downloadQrPng()" class="btn-secondary-festive w-full py-2 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5">
+          <button type="button" onclick="App.downloadQrPng()" class="btn-secondary-festive w-full py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-download text-[#F4C95D]"></i><span>ดาวน์โหลดภาพ QR Code (PNG)</span>
           </button>
         </div>
 
-        <!-- Status Summary Card -->
+        <!-- Wish Status Card -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="font-display font-bold text-sm text-[#FDE68A] flex items-center gap-1.5">
+            <h2 class="font-display font-bold text-sm sm:text-base text-[#FDE68A] flex items-center gap-1.5">
               <i class="fa-solid fa-chart-pie text-[#F4C95D]"></i><span>สถานะคำอวยพร</span>
             </h2>
-            <button type="button" onclick="App.openOpenedModal()" class="text-[11px] font-semibold text-[#F5DEC4] hover:text-[#FDE68A] underline-offset-2 hover:underline">ดูทั้งหมด</button>
+            <button type="button" onclick="App.openOpenedModal()" class="text-[11px] font-bold text-[#F4C95D] hover:text-[#FFF3C4] flex items-center gap-1 transition">
+              <span>ดูทั้งหมด</span>
+              <span id="btn-opened-badge" class="px-1.5 py-0.5 rounded-full bg-[#B91C1C] text-[#FFF8EB] text-[10px] font-extrabold tabular-nums">0</span>
+            </button>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <div class="rounded-2xl bg-[#1A070D] border border-[#D4AF37]/40 p-3 text-center shadow-sm">
-              <div id="stat-waiting" class="font-display font-extrabold text-2xl text-[#F4C95D] tabular-nums leading-none">0</div>
-              <div class="text-[10px] font-semibold text-[#D5B8BC] mt-1">รอเปิดอ่าน</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-[#19060C] border border-[#D4AF37]/35 p-3 text-center">
+              <div id="stat-waiting" class="font-display font-extrabold text-2xl text-[#FDE68A] tabular-nums leading-none">0</div>
+              <div class="text-[10px] text-[#D5B8BC] mt-1">รอเปิดอ่าน</div>
             </div>
-            <div class="rounded-2xl bg-[#2D0D17] border border-[#FB7185]/45 p-3 text-center shadow-sm">
+            <div class="rounded-2xl bg-[#19060C] border border-[#D4AF37]/35 p-3 text-center">
               <div id="stat-opened" class="font-display font-extrabold text-2xl text-[#FB7185] tabular-nums leading-none">0</div>
-              <div class="text-[10px] font-semibold text-[#D5B8BC] mt-1">เปิดอ่านแล้ว</div>
+              <div class="text-[10px] text-[#D5B8BC] mt-1">เปิดอ่านแล้ว</div>
             </div>
           </div>
 
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[11px] text-[#D5B8BC]">
-              <span>เปิดอ่านแล้ว <span id="stat-progress-text" class="font-bold text-[#FAF0DC]">0 / 0</span> คำอวยพร</span>
-              <span id="stat-progress-pct" class="font-mono font-bold text-[#F4C95D]">0%</span>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#D5B8BC]">
+              <span>เปิดอ่านแล้ว <span id="stat-progress-text" class="text-[#FAF0DC]">0 / 0</span> คำอวยพร</span>
+              <span id="stat-progress-pct" class="text-[#FDE68A] tabular-nums">0%</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-[#15050A] overflow-hidden border border-[#D4AF37]/35">
+            <div class="w-full h-2 rounded-full bg-[#15050A] border border-[#D4AF37]/30 overflow-hidden">
               <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-[#F4C95D] via-[#DC2626] to-[#FB7185] transition-all duration-300" style="width: 0%;"></div>
             </div>
           </div>
 
-          <div class="pt-1.5 border-t border-[#D4AF37]/25">
-            <div class="text-[11px] font-bold text-[#FDE68A] mb-1.5">เปิดอ่านล่าสุด</div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-[#D5B8BC]">เปิดอ่านล่าสุด</div>
             <div id="latest-opened-card" class="rounded-2xl bg-[#19060C] border border-dashed border-[#D4AF37]/40 p-3 text-[11px] text-[#D5B8BC] text-center">
               ยังไม่มีคำอวยพรที่เปิด — กด "สุ่มเปิดคำอวยพร" ได้เลย
             </div>
@@ -1023,133 +997,127 @@
     </div>
 
     <!-- ─────────────────────────────────────────────────────────────────── -->
-    <!-- VIEW 2: SUBMIT WISH FORM (REQUIRED Photo Upload)                    -->
+    <!-- VIEW 2: SUBMIT WISH FORM (Mobile-Friendly + Required Photo Upload)  -->
     <!-- ─────────────────────────────────────────────────────────────────── -->
-    <div id="view-submit" class="hidden max-w-lg mx-auto space-y-4">
-      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 relative overflow-hidden">
-        <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#F4C95D]/15 blur-3xl pointer-events-none"></div>
-
-        <div class="flex items-center justify-between gap-2 relative">
+    <div id="view-submit" class="hidden max-w-xl mx-auto space-y-4">
+      <div class="glass-card rounded-3xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] border-2 border-[#F4C95D] flex items-center justify-center text-[#FDE68A] text-xl shadow-md">
+            <i class="fa-solid fa-pen-nib"></i>
+          </span>
           <div>
-            <h2 class="title-festive font-display font-extrabold text-xl sm:text-2xl leading-snug py-0.5">เขียนคำอวยพรปีใหม่</h2>
-            <p class="text-xs text-[#D5B8BC] mt-0.5">คำอวยพรจะถูกซ่อนไว้ในซองลับ เพื่อรอลุ้นเปิดพร้อมกันบนเวที!</p>
+            <h2 class="title-festive font-display text-xl sm:text-2xl font-extrabold leading-snug py-0.5">
+              เขียนคำอวยพรปีใหม่
+            </h2>
+            <p class="text-[11px] sm:text-xs text-[#D5B8BC]">
+              ข้อความจะถูกซ่อนในซองลับ จนกว่าจะกดสุ่มเปิดพร้อมกันบนหน้าเวที
+            </p>
           </div>
-          <button type="button" onclick="App.switchView('main')" class="btn-secondary-festive px-3 py-1.5 rounded-full text-xs font-bold shrink-0">
-            <i class="fa-solid fa-arrow-left mr-1"></i>หน้าเวที
-          </button>
         </div>
+        <button type="button" onclick="App.switchView('main')" class="btn-secondary-festive px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left text-[#FB7185]"></i><span>กลับหน้าเวที</span>
+        </button>
+      </div>
 
-        <form id="wish-submit-form" onsubmit="App.handleWishSubmit(event)" class="space-y-4 relative" novalidate>
-          <!-- REQUIRED Photo Upload -->
-          <div>
-            <label for="input-wish-photo" class="flex items-center justify-between gap-2 text-xs font-bold text-[#FDE68A] mb-2">
-              <span>อัปโหลดรูปภาพประจำตัว <span class="text-[#FB7185]">* (จำเป็นต้องใส่รูป)</span></span>
+      <section class="glass-card rounded-3xl p-5 sm:p-7">
+        <form id="wish-submit-form" onsubmit="App.handleWishSubmit(event)" class="space-y-5" novalidate>
+          <!-- Required Photo Upload -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-[#FDE68A]">
+                1. รูปประจำตัว <span class="text-[#FB7185]">*</span>
+              </span>
               <span id="photo-status-text" class="text-[10px] font-semibold text-[#D5B8BC]">ยังไม่ได้เลือกรูป</span>
-            </label>
-
-            <input
-              id="input-wish-photo"
-              type="file"
-              accept="image/*"
-              class="sr-only"
-              onchange="App.handlePhotoFile(this.files && this.files[0])"
-            />
-
-            <label
-              id="photo-dropzone"
-              for="input-wish-photo"
-              class="photo-upload-zone rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4 cursor-pointer select-none"
-            >
-              <!-- Circular Photo Preview -->
-              <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full shrink-0 overflow-hidden bg-[#260C14] border-2 border-[#D4AF37]/75 flex items-center justify-center shadow-lg">
-                <img id="photo-preview-img" src="" alt="ตัวอย่างรูปที่อัปโหลด" class="hidden w-full h-full object-cover" />
-                <div id="photo-empty-placeholder" class="flex flex-col items-center justify-center text-[#F4C95D] gap-1">
-                  <i class="fa-solid fa-camera text-2xl"></i>
-                  <span class="text-[10px] font-semibold text-[#D5B8BC]">ใส่รูป</span>
-                </div>
-              </div>
-
-              <!-- Upload instructions & actions -->
-              <div class="flex-1 text-center sm:text-left space-y-1.5 min-w-0">
-                <div class="font-display font-bold text-sm text-[#FAF0DC]">
-                  แตะเพื่อเลือกรูปภาพ หรือถ่ายรูป
-                </div>
-                <p class="text-[11px] text-[#D5B8BC] leading-snug">
-                  รองรับไฟล์ JPG, PNG, WebP (ระบบจะครอปวงกลมและย่อขนาดให้พอดีอัตโนมัติ)
-                </p>
-                <div id="photo-actions-row" class="hidden flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-                  <span class="px-2.5 py-1 rounded-full bg-emerald-900/60 border border-emerald-400/60 text-emerald-200 text-[10px] font-bold">
-                    <i class="fa-solid fa-circle-check mr-1"></i>ใส่รูปแล้ว (แตะเพื่อเปลี่ยน)
-                  </span>
-                  <button
-                    type="button"
-                    onclick="App.clearUploadedPhoto(event)"
-                    class="px-2.5 py-1 rounded-full bg-rose-900/70 hover:bg-rose-800 border border-rose-400/60 text-rose-100 text-[10px] font-bold transition"
-                  >
-                    <i class="fa-solid fa-trash mr-1"></i>ลบรูป
-                  </button>
-                </div>
-              </div>
-            </label>
-
-            <div id="photo-error-msg" class="hidden mt-1.5 px-3 py-1.5 rounded-xl bg-rose-950/80 border border-rose-500/70 text-rose-200 text-[11px] font-semibold flex items-center gap-1.5">
-              <i class="fa-solid fa-circle-exclamation text-rose-400"></i>
-              <span>กรุณาอัปโหลดรูปภาพประจำตัวก่อนส่งคำอวยพรครับ</span>
             </div>
+
+            <div id="photo-dropzone" class="photo-upload-zone rounded-2xl p-4 sm:p-5 text-center">
+              <input id="input-wish-photo" type="file" accept="image/*" class="sr-only" onchange="App.handlePhotoFile(this.files && this.files[0])" />
+              <label for="input-wish-photo" class="block cursor-pointer select-none">
+                <div id="photo-empty-placeholder" class="space-y-2 py-2">
+                  <span class="w-14 h-14 mx-auto rounded-full bg-[#3A121D] border border-[#F4C95D]/55 flex items-center justify-center text-2xl text-[#FDE68A]">
+                    <i class="fa-solid fa-camera"></i>
+                  </span>
+                  <div class="text-xs sm:text-sm font-bold text-[#FAF0DC]">แตะเพื่อเลือกรูปหรือลากไฟล์มาวาง</div>
+                  <div class="text-[11px] text-[#D5B8BC]">รองรับ JPG, PNG, WebP (ระบบจะย่อและครอปเป็นวงกลมให้อัตโนมัติ)</div>
+                </div>
+                <img id="photo-preview-img" src="https://placehold.co/240x240/2B0D16/FDE68A?text=NY" alt="ตัวอย่างรูปประจำตัว" class="hidden w-28 h-28 mx-auto rounded-full object-cover border-4 border-[#F4C95D] shadow-lg" />
+              </label>
+              <div id="photo-actions-row" class="hidden mt-3 flex items-center justify-center gap-2">
+                <label for="input-wish-photo" class="btn-secondary-festive cursor-pointer px-3 py-1.5 rounded-full text-[11px] font-bold">
+                  <i class="fa-solid fa-arrows-rotate mr-1"></i>เปลี่ยนรูป
+                </label>
+                <button type="button" onclick="App.clearUploadedPhoto(event)" class="px-3 py-1.5 rounded-full bg-rose-900/80 hover:bg-rose-800 border border-rose-400/50 text-[11px] font-bold text-rose-100 transition">
+                  <i class="fa-solid fa-trash mr-1"></i>ลบรูป
+                </button>
+              </div>
+            </div>
+
+            <p id="photo-error-msg" class="hidden text-xs font-bold text-[#FB7185] flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-exclamation"></i><span>กรุณาอัปโหลดรูปภาพก่อนส่งคำอวยพรครับ</span>
+            </p>
           </div>
 
           <!-- Sender Name -->
-          <div>
-            <label for="input-wish-name" class="block text-xs font-bold text-[#FDE68A] mb-1">ชื่อ / ชื่อเล่นของเพื่อน <span class="text-[#FB7185]">*</span></label>
-            <input id="input-wish-name" type="text" maxlength="40" required placeholder="เช่น มิ้นท์, โอม, แป้ง..." class="w-full px-4 py-3 rounded-2xl bg-[#19060C] border border-[#D4AF37]/50 focus:border-[#F4C95D] focus:outline-none text-sm text-[#FAF0DC] placeholder:text-[#9D7E82]" />
+          <div class="space-y-1.5">
+            <label for="input-wish-name" class="block text-xs sm:text-sm font-bold text-[#FDE68A]">
+              2. ชื่อหรือชื่อเล่น <span class="text-[#FB7185]">*</span>
+            </label>
+            <input id="input-wish-name" type="text" maxlength="40" required placeholder="เช่น บีม, ต้น, แพรว..." class="w-full px-4 py-3 rounded-2xl bg-[#19060C] border border-[#D4AF37]/45 focus:border-[#F4C95D] focus:outline-none text-sm text-[#FAF0DC] placeholder:text-[#9D7E82]" />
           </div>
 
-          <!-- Wish Message -->
-          <div>
-            <label for="input-wish-message" class="block text-xs font-bold text-[#FDE68A] mb-1">คำอวยพรปีใหม่ <span class="text-[#FB7185]">*</span></label>
-            <textarea id="input-wish-message" rows="4" maxlength="400" required placeholder="ขอให้ปี 2027 มีความสุข สุขภาพแข็งแรง เฮงๆ รวยๆ..." class="w-full px-4 py-3 rounded-2xl bg-[#19060C] border border-[#D4AF37]/50 focus:border-[#F4C95D] focus:outline-none text-sm text-[#FAF0DC] placeholder:text-[#9D7E82] resize-none"></textarea>
-            <div class="text-right text-[10px] font-semibold text-[#D4AF37] mt-1"><span id="wish-char-count">0</span> / 400</div>
+          <!-- Secret New Year Wish -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-wish-message" class="text-xs sm:text-sm font-bold text-[#FDE68A]">
+                3. คำอวยพรปีใหม่ (ซ่อนไว้ลุ้นเปิด) <span class="text-[#FB7185]">*</span>
+              </label>
+              <span class="text-[11px] text-[#D5B8BC] tabular-nums"><span id="wish-char-count">0</span> / 400</span>
+            </div>
+            <textarea id="input-wish-message" rows="4" maxlength="400" required placeholder="เขียนความในใจหรือคำอวยพรให้เพื่อนๆ ในกลุ่มได้เลย..." class="w-full px-4 py-3 rounded-2xl bg-[#19060C] border border-[#D4AF37]/45 focus:border-[#F4C95D] focus:outline-none text-sm text-[#FAF0DC] placeholder:text-[#9D7E82] resize-none leading-relaxed"></textarea>
           </div>
 
-          <button id="btn-submit-wish" type="submit" class="btn-neon-gradient w-full py-3.5 rounded-full font-display font-extrabold text-base flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane text-[#FDE68A]"></i><span>ส่งเข้าซองคำอวยพรลับ</span>
+          <button id="btn-submit-wish" type="submit" class="btn-neon-gradient w-full py-3.5 rounded-full font-display font-extrabold text-base sm:text-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane text-[#FDE68A]"></i><span>ใส่ซองลับส่งขึ้นหน้าเวที</span>
           </button>
         </form>
 
         <!-- Success Confirmation State -->
-        <div id="wish-submit-success" class="hidden text-center py-6 space-y-4">
-          <div class="w-20 h-20 mx-auto rounded-full bg-emerald-950/80 border-2 border-emerald-400 flex items-center justify-center text-3xl text-emerald-300 shadow-lg">
-            <i class="fa-solid fa-circle-check"></i>
+        <div id="wish-submit-success" class="hidden py-6 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-900/60 border-2 border-emerald-400 text-emerald-300 flex items-center justify-center text-3xl shadow-lg">
+            <i class="fa-solid fa-envelope-circle-check"></i>
           </div>
-          <div>
-            <h3 class="font-display font-extrabold text-xl text-emerald-300">ส่งคำอวยพรเรียบร้อย!</h3>
-            <p class="text-xs sm:text-sm text-[#D5B8BC] mt-1">รูปและคำอวยพรของคุณถูกซ่อนเข้าซองลับบนต้นไม้เรียบร้อยแล้ว รอลุ้นเปิดพร้อมกันนะ!</p>
+          <div class="space-y-1">
+            <h3 class="font-display font-extrabold text-xl text-[#FDE68A]">ส่งคำอวยพรเข้าซองลับเรียบร้อย!</h3>
+            <p class="text-xs sm:text-sm text-[#D5B8BC]">รอติดตามลุ้นเปิดอ่านพร้อมกันบนหน้าเวทีได้เลย</p>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" onclick="App.resetSubmitForm()" class="btn-electric-blue px-5 py-2.5 rounded-full text-xs font-extrabold">ส่งคำอวยพรเพิ่มอีกคน</button>
-            <button type="button" onclick="App.switchView('main')" class="btn-secondary-festive px-5 py-2.5 rounded-full text-xs font-bold">ไปดูหน้าเวที</button>
-            <button type="button" onclick="App.switchView('penalty')" class="btn-neon-gradient px-5 py-2.5 rounded-full text-xs font-bold border">ไปหน้าบทลงโทษ</button>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <button type="button" onclick="App.resetSubmitForm()" class="btn-electric-blue px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold">
+              เขียนเพิ่มอีกซอง
+            </button>
+            <button type="button" onclick="App.switchView('main')" class="btn-secondary-festive px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold">
+              กลับหน้าเวที
+            </button>
           </div>
         </div>
-      </div>
+      </section>
     </div>
 
     <!-- ─────────────────────────────────────────────────────────────────── -->
-    <!-- VIEW 3: PARTY PENALTY RANDOMIZER (EXACT 15 RULES) + 3D SINGLE DIE   -->
+    <!-- VIEW 3: PENALTY RANDOMIZER (15 Rules) & 3D SINGLE DIE               -->
     <!-- ─────────────────────────────────────────────────────────────────── -->
     <div id="view-penalty" class="hidden max-w-3xl mx-auto space-y-4">
       <!-- Page Header -->
       <div class="glass-card rounded-3xl px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 rounded-2xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#991B1B] border-2 border-[#F4C95D] flex items-center justify-center text-[#FDE68A] text-xl shadow-md">
+          <span class="w-11 h-11 rounded-2xl shrink-0 bg-gradient-to-br from-[#DC2626] to-[#7F1D1D] border-2 border-[#F4C95D] flex items-center justify-center text-[#FDE68A] text-xl shadow-md">
             <i class="fa-solid fa-dice"></i>
           </span>
           <div>
             <h2 class="title-festive font-display text-xl sm:text-2xl font-extrabold leading-snug py-0.5">
-              สุ่มบทลงโทษปาร์ตี้
+              บทลงโทษ &amp; ลูกเต๋า 3D
             </h2>
             <p class="text-[11px] sm:text-xs text-[#D5B8BC]">
-              ด้านบนกดสุ่มบทลงโทษทั้ง 15 ข้อ (พร้อมสุ่ม 5 หมวดในข้อ 15!) · ด้านล่างทอยลูกเต๋า 1 ลูก
+              รวมบทลงโทษสุดฮา 15 ข้อ พร้อมตัวจับเวลาต่อคำ, สุ่มหมวดความจำ และลูกเต๋าดวล 1-1
             </p>
           </div>
         </div>
@@ -1434,7 +1402,7 @@
     </div>
 
     <!-- ─────────────────────────────────────────────────────────────────── -->
-    <!-- VIEW 4: DEEP TALK (20 Questions · Drawn Items Disappear Until Reset) -->
+    <!-- VIEW 4: DEEP TALK (27 Questions · Drawn Items Disappear Until Reset) -->
     <!-- ─────────────────────────────────────────────────────────────────── -->
     <div id="view-deeptalk" class="hidden max-w-3xl mx-auto space-y-4">
       <!-- Page Header -->
@@ -1448,7 +1416,7 @@
               Deep Talk คืนข้ามปี
             </h2>
             <p class="text-[11px] sm:text-xs text-[#D5B8BC]">
-              สุ่มคำถามเปิดใจ 20 ข้อ · ข้อที่สุ่มได้จะหายไป กด "เริ่มใหม่" เพื่อให้คำถามกลับมาหมด
+              สุ่มคำถามเปิดใจ 27 ข้อ · ข้อที่สุ่มได้จะหายไป กด "เริ่มใหม่" เพื่อให้คำถามกลับมาหมด
             </p>
           </div>
         </div>
@@ -1468,7 +1436,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <span id="dt-remaining-badge" class="px-3 py-1 rounded-full bg-[#2B0D16] border border-[#F4C95D]/55 text-[#FDE68A] font-bold flex items-center gap-1.5">
                 <i class="fa-solid fa-layer-group text-[#F4C95D]"></i>
-                <span>เหลือ 20 / 20 ข้อ</span>
+                <span>เหลือ 27 / 27 ข้อ</span>
               </span>
               <span id="dt-asked-badge" class="px-3 py-1 rounded-full bg-[#19060C] border border-[#D4AF37]/40 text-[#D5B8BC] font-mono font-semibold">
                 สุ่มไปแล้ว 0 ข้อ
@@ -1499,7 +1467,7 @@
                 พร้อมสุ่ม
               </span>
               <span id="dt-status-chip" class="px-3 py-1 rounded-full bg-[#240B13] border border-[#D4AF37]/40 text-[#FAF0DC] text-xs font-semibold">
-                กองคำถาม 20 ข้อ
+                กองคำถาม 27 ข้อ
               </span>
             </div>
 
@@ -1549,9 +1517,9 @@
 
         <div id="dt-deck-empty" class="hidden rounded-2xl border border-dashed border-emerald-400/50 bg-emerald-950/35 px-4 py-5 text-center space-y-2">
           <div class="text-sm font-display font-bold text-emerald-300">
-            <i class="fa-solid fa-circle-check mr-1"></i>สุ่มคำถามครบทั้ง 20 ข้อแล้ว!
+            <i class="fa-solid fa-circle-check mr-1"></i>สุ่มคำถามครบทั้ง 27 ข้อแล้ว!
           </div>
-          <p class="text-xs text-[#D5B8BC]">กดปุ่ม <strong class="text-[#FDE68A]">"เริ่มใหม่"</strong> ด้านบนเพื่อให้คำถามทั้ง 20 ข้อกลับมาทั้งหมด</p>
+          <p class="text-xs text-[#D5B8BC]">กดปุ่ม <strong class="text-[#FDE68A]">"เริ่มใหม่"</strong> ด้านบนเพื่อให้คำถามทั้ง 27 ข้อกลับมาทั้งหมด</p>
         </div>
       </section>
 
@@ -1761,57 +1729,35 @@
 
   <!-- ===================================================================== -->
   <!-- APPLICATION SCRIPT (Classic script + dynamic Firebase import so the   -->
-  <!-- app ALWAYS works offline/blocked CDN without losing UI interactivity!) -->
+  <!-- app stays 100% interactive even when opened offline or in previews)   -->
   <!-- ===================================================================== -->
   <script>
     (() => {
       'use strict';
 
-      // ---------------------------------------------------------------------
-      // CORE CONSTANTS & PARTY GAME DATA (EXACT 15 Penalties, 5 Categories)
-      // ---------------------------------------------------------------------
       const DEFAULT_TARGET_YEAR = 2027;
-      const AVATAR_FALLBACK_URL = 'https://placehold.co/160x160/2a0d16/fde68a?text=PHOTO';
+      const AVATAR_FALLBACK_URL = 'https://placehold.co/240x240/2B0D16/FDE68A?text=NY';
 
-      // Exact CSS 3D cube face rotations mapping face (1-6) directly toward viewer (+Z)
+      // CSS rotation angles that bring each face (1–6) of the 3D die to the front
       const DICE_FACE_ROT = {
-        1: { x: 0, y: 0 },
-        2: { x: 0, y: -90 },
+        1: { x: 0,   y: 0 },
+        2: { x: 0,   y: -90 },
         3: { x: -90, y: 0 },
-        4: { x: 90, y: 0 },
-        5: { x: 0, y: 90 },
-        6: { x: 0, y: 180 }
+        4: { x: 90,  y: 0 },
+        5: { x: 0,   y: 90 },
+        6: { x: 0,   y: 180 }
       };
 
-      // 5 Easy Categories for Penalty #15 (จำคำต่อตามหมวด)
+      // 5 easy categories for Penalty #15 Memory Chain
       const MEMORY_CATEGORIES = [
-        { id: 'fruit',  icon: '🍎', name: 'ผลไม้',         example: 'ส้ม → ส้มแอปเปิ้ล → ส้มแอปเปิ้ลทุเรียน' },
-        { id: 'animal', icon: '🐱', name: 'สัตว์',          example: 'แมว → แมวหมา → แมวหมาเสือ' },
-        { id: 'food',   icon: '🍜', name: 'ของกิน/เมนู',    example: 'ส้มตำ → ส้มตำหมูกระทะ → ส้มตำหมูกระทะชาบู' },
-        { id: 'place',  icon: '✈️', name: 'ประเทศ/จังหวัด', example: 'ไทย → ไทยญี่ปุ่น → ไทยญี่ปุ่นเกาหลี' },
-        { id: 'item',   icon: '🏠', name: 'ของใช้ในบ้าน',   example: 'แก้ว → แก้วช้อน → แก้วช้อนจาน' }
+        { id: 'fruit',   icon: '🍎', name: 'ผลไม้',      example: 'ส้ม → ส้มแอปเปิ้ล → ส้มแอปเปิ้ลทุเรียน' },
+        { id: 'food',    icon: '🍜', name: 'อาหาร/เมนู', example: 'กะเพรา → กะเพราส้มตำ → กะเพราส้มตำชาบู' },
+        { id: 'animal',  icon: '🐶', name: 'สัตว์',      example: 'แมว → แมวหมา → แมวหมาช้าง' },
+        { id: 'country', icon: '✈️', name: 'ประเทศ',     example: 'ไทย → ไทยญี่ปุ่น → ไทยญี่ปุ่นเกาหลี' },
+        { id: 'drink',   icon: '🧋', name: 'เครื่องดื่ม', example: 'ชาไทย → ชาไทยกาแฟ → ชาไทยกาแฟโกโก้' }
       ];
 
-      // Exact 15 Party Penalties
-      const PENALTIES = [
-        { id: 1,  icon: '🎯', title: 'โดนเดี่ยว',            rule: 'ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด', tag: 'เบาๆ', tone: 'normal' },
-        { id: 2,  icon: '🔥', title: 'เบิ้ลไปเลย',           rule: 'ดื่ม 2 ช็อต หรือ ทาแป้ง 2 จุด', tag: 'จัดหนัก', tone: 'heavy' },
-        { id: 3,  icon: '👉', title: 'คนขวาซวยด้วย',        rule: 'คนขวาดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด (เราไม่โดน!)', tag: 'เรารอด!', tone: 'safe' },
-        { id: 4,  icon: '👈', title: 'คนซ้ายรับจบ',         rule: 'คนซ้ายดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด', tag: 'คนข้างๆ', tone: 'normal' },
-        { id: 5,  icon: '🫵', title: 'คนตรงข้ามโดนแทน',     rule: 'จิ้มคนตรงข้าม (หรือใกล้เคียงสุด) ให้ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด', tag: 'โยนให้เพื่อน', tone: 'safe' },
-        { id: 6,  icon: '🤝', title: 'ลากเพื่อน 1 คน',       rule: 'เลือกเพื่อนในวง 1 คนมาดื่ม 1 ช็อต หรือ ทาแป้งด้วยกัน', tag: 'หาพวก', tone: 'normal' },
-        { id: 7,  icon: '✌️', title: 'เหมาคู่',             rule: 'เลือกเพื่อน 2 คนให้ดื่มคนละ 1 ช็อต หรือ ทาแป้งคนละ 1 จุด (จะรวมตัวเองด้วยหรือไม่ก็ได้)', tag: 'เหมาคู่', tone: 'normal' },
-        { id: 8,  icon: '🍻', title: 'โดนทั้งวง',            rule: 'ดื่มทุกคนคนละ 1 ช็อต หรือ ทาแป้งทุกคนคนละ 1 จุด', tag: 'ทั้งวง', tone: 'heavy' },
-        { id: 9,  icon: '↔️', title: 'ขวา-ซ้าย ไม่รอด',      rule: 'คนขวาและคนซ้ายของเรา ดื่มคนละ 1 ช็อต หรือ ทาแป้ง', tag: 'ข้างๆ ซวย', tone: 'duel' },
-        { id: 10, icon: '👑', title: 'คนชนะสั่ง',            rule: 'ให้คนที่ชนะตานี้เลือกว่าจะให้เราดื่ม 1 ช็อต หรือ ทาแป้ง 2 จุด', tag: 'ตามสั่ง', tone: 'normal' },
-        { id: 11, icon: '🎲', title: 'ดวลเต๋า 1-1',          rule: 'คนที่โดนเลือกเพื่อนในวงมา 1 คน ทั้งคู่ทายเลข 1–6 คนละเลข (ห้ามซ้ำกัน) แล้วทอยเต๋า ใครทายใกล้เคียงผลที่ออกที่สุดโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด) ถ้าใกล้เคียงเท่ากันเป๊ะ โดนคู่!', tag: 'ดวล 1-1', tone: 'duel', isDuel: true },
-        { id: 12, icon: '😇', title: 'รอดตัวแบบงงๆ',        rule: 'ไม่มีใครโดน! (พักยก 1 รอบ)', tag: 'รอดตัว!', tone: 'safe', isSafe: true },
-        { id: 13, icon: '👥', title: 'คนฝั่งตรงข้ามซวยคู่', rule: 'คนที่นั่งฝั่งซ้ายและฝั่งขวาของ “คนตรงข้าม” ดื่มคนละ 1 ช็อต หรือ ทาแป้งคนละ 1 จุด', tag: 'ซวยคู่', tone: 'normal' },
-        { id: 14, icon: '⏱️', title: 'ต่อคำ 2 พยางค์',       rule: 'คนที่โดนเลือกเพื่อนมา 1 คน ผลัดกันต่อคำโดยเอา 2 พยางค์ท้ายมาขึ้นต้น (เช่น ไอที → ทีเด็ด → เด็ดใบ → ใบไม้ → ไม้ไผ่) ใครตันก่อนโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)', tag: 'ไวพริบ', tone: 'heavy', isWordChain: true },
-        { id: 15, icon: '🧠', title: 'จำคำต่อตามหมวด',       rule: 'สุ่มหมวดแล้ว 2 คนผลัดกันทวนคำเดิมพร้อมบวกคำใหม่ทีละคำ (เช่น ส้ม → ส้มแอปเปิ้ล → ส้มแอปเปิ้ลทุเรียน) ใครจำผิดก่อนโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)', tag: 'ความจำ', tone: 'heavy', isMemoryCat: true }
-      ];
-
-      // Exact 20 Deep Talk Questions (drawn cards disappear until Reset is clicked)
+      // Exact 27 Deep Talk Questions (drawn cards disappear until Reset is clicked)
       const DEEP_TALK_QUESTIONS = [
         { id: 1,  icon: '👀', text: 'เจอกันครั้งแรกคิดยังไงกันบ้าง แล้วตอนนี้ยังเหมือนเดิมไหม' },
         { id: 2,  icon: '🗓️', text: 'ถ้าแยกย้ายกันไปแล้ว นัดกันยังไงให้มารวมกันได้ครบทุกคน' },
@@ -1832,7 +1778,33 @@
         { id: 17, icon: '🍀', text: 'เคยมีโมเมนต์ไหนไหมที่รู้สึกว่าโชคดีจังที่มีเพื่อนกลุ่มนี้คอยอยู่ด้วย' },
         { id: 18, icon: '⏳', text: 'อีก 5 ปีถ้ากลับมาเจอกันอีก คิดว่าพวกเราจะนั่งคุยเรื่องอะไรกันอยู่' },
         { id: 19, icon: '💛', text: 'ปกติไม่ค่อยได้พูดกัน แต่วันนี้อยากบอกขอบคุณอะไรกันสั้นๆ ไหม' },
-        { id: 20, icon: '✨', text: 'ถ้าให้นิยามกลุ่มเราในคืนนี้แค่คำเดียว จะใช้คำว่าอะไรดี' }
+        { id: 20, icon: '✨', text: 'ถ้าให้นิยามกลุ่มเราในคืนนี้แค่คำเดียว จะใช้คำว่าอะไรดี' },
+        { id: 21, icon: '🎧', text: 'เวลาเครียดหรือเบื่อๆ มีกิจกรรมหรือวิธีคลายเครียดอะไรที่ทำแล้วหายทันทีบ้าง' },
+        { id: 22, icon: '🏆', text: 'มีเรื่องไหนไหมที่ตอนแรกคิดว่าจะทำไม่ได้ แต่สุดท้ายก็ผ่านมาได้แบบภูมิใจตัวเอง' },
+        { id: 23, icon: '🏝️', text: 'ถ้ามีวันหยุดยาวติดต่อกันหนึ่งสัปดาห์ อยากใช้เวลาไปทำอะไรให้ตัวเองพักเต็มที่' },
+        { id: 24, icon: '😄', text: 'ปกติเวลามีเรื่องดีๆ เกิดขึ้น ชอบเก็บไว้ยิ้มคนเดียว หรือรีบเอามาเล่าให้เพื่อนในกลุ่มฟัง' },
+        { id: 25, icon: '💡', text: 'มีคำแนะนำหรือข้อคิดสั้นๆ อะไรที่เคยได้ยินแล้วชอบจำเอาไว้ใช้ในชีวิตบ้างไหม' },
+        { id: 26, icon: '🎒', text: 'ถ้าให้เลือกชวนเพื่อนในกลุ่มไปลองทำกิจกรรมใหม่ๆ ที่ไม่เคยทำด้วยกัน อยากลองทำอะไร' },
+        { id: 27, icon: '🥰', text: 'มีเรื่องเล็กๆ อะไรที่ทำให้ยิ้มได้ทุกครั้งเวลานึกถึงเพื่อนกลุ่มนี้' }
+      ];
+
+      // Exact 15 Party Penalties
+      const PENALTIES = [
+        { id: 1,  icon: '🎯', title: 'โดนเดี่ยว',            rule: 'ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด', tag: 'เบาๆ', tone: 'normal' },
+        { id: 2,  icon: '🔥', title: 'เบิ้ลไปเลย',           rule: 'ดื่ม 2 ช็อต หรือ ทาแป้ง 2 จุด', tag: 'จัดหนัก', tone: 'heavy' },
+        { id: 3,  icon: '👉', title: 'คนขวาซวยด้วย',        rule: 'คนขวาดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด (เราไม่โดน!)', tag: 'เรารอด!', tone: 'safe' },
+        { id: 4,  icon: '👈', title: 'คนซ้ายรับจบ',         rule: 'คนซ้ายดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด', tag: 'คนข้างๆ', tone: 'normal' },
+        { id: 5,  icon: '🫵', title: 'คนตรงข้ามโดนแทน',     rule: 'จิ้มคนตรงข้าม (หรือใกล้เคียงสุด) ให้ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด', tag: 'โยนให้เพื่อน', tone: 'safe' },
+        { id: 6,  icon: '🤝', title: 'ลากเพื่อน 1 คน',       rule: 'เลือกเพื่อนในวง 1 คนมาดื่ม 1 ช็อต หรือ ทาแป้งด้วยกัน', tag: 'หาพวก', tone: 'normal' },
+        { id: 7,  icon: '✌️', title: 'เหมาคู่',             rule: 'เลือกเพื่อน 2 คนให้ดื่มคนละ 1 ช็อต หรือ ทาแป้งคนละ 1 จุด (จะรวมตัวเองด้วยหรือไม่ก็ได้)', tag: 'เหมาคู่', tone: 'normal' },
+        { id: 8,  icon: '🍻', title: 'โดนทั้งวง',            rule: 'ดื่มทุกคนคนละ 1 ช็อต หรือ ทาแป้งทุกคนคนละ 1 จุด', tag: 'ทั้งวง', tone: 'heavy' },
+        { id: 9,  icon: '↔️', title: 'ขวา-ซ้าย ไม่รอด',      rule: 'คนขวาและคนซ้ายของเรา ดื่มคนละ 1 ช็อต หรือ ทาแป้ง', tag: 'ข้างๆ ซวย', tone: 'duel' },
+        { id: 10, icon: '👑', title: 'คนชนะสั่ง',            rule: 'ให้คนที่ชนะตานี้เลือกว่าจะให้เราดื่ม 1 ช็อต หรือ ทาแป้ง 2 จุด', tag: 'ตามสั่ง', tone: 'normal' },
+        { id: 11, icon: '🎲', title: 'ดวลเต๋า 1-1',          rule: 'คนที่โดนเลือกเพื่อนในวงมา 1 คน ทั้งคู่ทายเลข 1–6 คนละเลข (ห้ามซ้ำกัน) แล้วทอยเต๋า ใครทายใกล้เคียงผลที่ออกที่สุดโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด) ถ้าใกล้เคียงเท่ากันเป๊ะ โดนคู่!', tag: 'ดวล 1-1', tone: 'duel', isDuel: true },
+        { id: 12, icon: '😇', title: 'รอดตัวแบบงงๆ',        rule: 'ไม่มีใครโดน! (พักยก 1 รอบ)', tag: 'รอดตัว!', tone: 'safe', isSafe: true },
+        { id: 13, icon: '👥', title: 'คนฝั่งตรงข้ามซวยคู่', rule: 'คนที่นั่งฝั่งซ้ายและฝั่งขวาของ “คนตรงข้าม” ดื่มคนละ 1 ช็อต หรือ ทาแป้งคนละ 1 จุด', tag: 'ซวยคู่', tone: 'normal' },
+        { id: 14, icon: '⏱️', title: 'ต่อคำ 2 พยางค์',       rule: 'คนที่โดนเลือกเพื่อนมา 1 คน ผลัดกันต่อคำโดยเอา 2 พยางค์ท้ายมาขึ้นต้น (เช่น ไอที → ทีเด็ด → เด็ดใบ → ใบไม้ → ไม้ไผ่) ใครตันก่อนโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)', tag: 'ไวพริบ', tone: 'heavy', isWordChain: true },
+        { id: 15, icon: '🧠', title: 'จำคำต่อตามหมวด',       rule: 'สุ่มหมวดแล้ว 2 คนผลัดกันทวนคำเดิมพร้อมบวกคำใหม่ทีละคำ (เช่น ส้ม → ส้มแอปเปิ้ล → ส้มแอปเปิ้ลทุเรียน) ใครจำผิดก่อนโดน! (ดื่ม 1 ช็อต หรือ ทาแป้ง 1 จุด)', tag: 'ความจำ', tone: 'heavy', isMemoryCat: true }
       ];
 
       // ---------------------------------------------------------------------
@@ -3336,7 +3308,7 @@
         wcLastSecShown: 5,
         wcRunning: false,
 
-        // Deep Talk state (20 questions, persisted per room in localStorage)
+        // Deep Talk state (27 questions, persisted per room in localStorage)
         isDrawingDeepTalk: false,
         dtTimer: null,
         dtRemainingIds: DEEP_TALK_QUESTIONS.map((q) => q.id),
@@ -4020,7 +3992,7 @@
               ? Array.from(new Set(saved.askedIds.map((n) => Number(n)).filter((n) => validIds.has(n) && !cleanRemaining.includes(n))))
               : [];
 
-            // Guarantee remaining + asked always equals all 20 unique IDs
+            // Guarantee remaining + asked always equals all 27 unique IDs
             const accountSet = new Set([...cleanRemaining, ...cleanAskedIds]);
             DEEP_TALK_QUESTIONS.forEach((q) => {
               if (!accountSet.has(q.id)) cleanRemaining.push(q.id);
@@ -4088,7 +4060,7 @@
             if (opts.spinning) {
               statusChip.textContent = `กำลังลุ้นจาก ${this.dtRemainingIds.length} ข้อที่เหลือ`;
             } else if (this.dtRemainingIds.length === 0) {
-              statusChip.textContent = 'ใบสุดท้ายครบ 20 ข้อแล้ว!';
+              statusChip.textContent = `ใบสุดท้ายครบ ${DEEP_TALK_QUESTIONS.length} ข้อแล้ว!`;
             } else {
               statusChip.textContent = `นำออกจากกองแล้ว (เหลือ ${this.dtRemainingIds.length} ข้อ)`;
             }
@@ -4106,7 +4078,7 @@
             if (opts.spinning) {
               hintEl.textContent = 'เตรียมใจคุยกันแบบเปิดอกคืนนี้เลย...';
             } else if (this.dtRemainingIds.length === 0) {
-              hintEl.textContent = 'ครบทั้ง 20 ข้อแล้ว! กดปุ่ม "เริ่มใหม่" เพื่อให้คำถามกลับมาทั้งหมด';
+              hintEl.textContent = `ครบทั้ง ${DEEP_TALK_QUESTIONS.length} ข้อแล้ว! กดปุ่ม "เริ่มใหม่" เพื่อให้คำถามกลับมาทั้งหมด`;
             } else {
               hintEl.textContent = `ข้อ ${q.id} หายออกจากกองแล้ว กดสุ่มต่อได้เลย (เหลืออีก ${this.dtRemainingIds.length} ข้อ)`;
             }
@@ -4140,7 +4112,7 @@
             if (drawBtn) {
               drawBtn.disabled = remainingCount === 0;
               drawBtn.innerHTML = remainingCount === 0
-                ? '<i class="fa-solid fa-circle-check text-[#FDE68A]"></i><span>สุ่มครบทั้ง 20 ข้อแล้ว</span>'
+                ? `<i class="fa-solid fa-circle-check text-[#FDE68A]"></i><span>สุ่มครบทั้ง ${total} ข้อแล้ว</span>`
                 : '<i class="fa-solid fa-shuffle text-[#FDE68A]"></i><span>สุ่มคำถาม Deep Talk</span>';
             }
             if (resetBtn) {
@@ -4190,7 +4162,7 @@
         drawDeepTalk() {
           if (this.isDrawingDeepTalk) return;
           if (this.dtRemainingIds.length === 0) {
-            this.showToast('สุ่มครบทั้ง 20 ข้อแล้ว! กดปุ่ม "เริ่มใหม่" เพื่อให้คำถามกลับมาทั้งหมดครับ', 'warning');
+            this.showToast(`สุ่มครบทั้ง ${DEEP_TALK_QUESTIONS.length} ข้อแล้ว! กดปุ่ม "เริ่มใหม่" เพื่อให้คำถามกลับมาทั้งหมดครับ`, 'warning');
             return;
           }
 
@@ -4237,7 +4209,7 @@
             if (this.dtRemainingIds.length === 0) {
               ConfettiFX.burst(60);
               SoundEngine.playWinnerFanfare();
-              this.showToast('สุ่มครบทั้ง 20 ข้อแล้ว! กด "เริ่มใหม่" เพื่อเริ่มรอบใหม่ได้เลย', 'success');
+              this.showToast(`สุ่มครบทั้ง ${DEEP_TALK_QUESTIONS.length} ข้อแล้ว! กด "เริ่มใหม่" เพื่อเริ่มรอบใหม่ได้เลย`, 'success');
             } else {
               SoundEngine.playBoxPop();
             }
@@ -4307,7 +4279,7 @@
           this.saveDeepTalkState();
           this.renderDeepTalkUI();
           SoundEngine.ensureReady().then((ok) => { if (ok) SoundEngine.playBoxPop(); });
-          this.showToast('คืนคำถาม Deep Talk ครบทั้ง 20 ข้อแล้ว!', 'success');
+          this.showToast(`คืนคำถาม Deep Talk ครบทั้ง ${DEEP_TALK_QUESTIONS.length} ข้อแล้ว!`, 'success');
         },
 
         // -------------------------------------------------------------------
