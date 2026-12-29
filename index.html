@@ -2661,7 +2661,7 @@ body::after{content:'';position:fixed;left:0;right:0;top:0;height:7px;z-index:60
             items.sort((a, b) => (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
             memSet(this._keyWishes(this.roomCode), items);
             this.callbacks.onParticipants?.(items);
-          }, (err) => console.warn('wishes snap error:', err)));
+          }, (err) => { console.warn('wishes snap error:', err); alert('อ่านข้อมูลส่วนกลางไม่สำเร็จ: ' + (err.code || err.message)); }));
 
           ALL_GAMES.forEach((gk) => {
             const gameRef = roomRef.collection('games').doc(gk);
@@ -2729,6 +2729,7 @@ body::after{content:'';position:fixed;left:0;right:0;top:0;height:7px;z-index:60
             return true;
           } catch (err) {
             console.warn('addWish error:', err);
+      this.lastError = err.code || err.message;
             return false;
           }
         },
@@ -6199,7 +6200,12 @@ body::after{content:'';position:fixed;left:0;right:0;top:0;height:7px;z-index:60
           };
           const btn = document.getElementById('btn-submit-wish');
           if (btn) btn.disabled = true;
-          await CloudSync.addWish(item);
+          const sent = await CloudSync.addWish(item);
+    if (!sent || !CloudSync.db) {
+      if (btn) btn.disabled = false;
+      alert('ส่งเข้าส่วนกลางไม่สำเร็จ: ' + (CloudSync.db ? CloudSync.lastError : 'ยังไม่เชื่อมต่อ Firebase'));
+      return;
+    }
           if (btn) btn.disabled = false;
 
           SoundEngine.playBoxPop();
