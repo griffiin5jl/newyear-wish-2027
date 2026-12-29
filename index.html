@@ -1734,6 +1734,7 @@ body::after{height:7px!important;background-image:linear-gradient(90deg,#F9B4CE,
             <button id="draw-speed-fast-games" type="button" onclick="App.setDrawSpeed('fast')" class="speed-pill-btn"><i class="fa-solid fa-bolt mr-1"></i>แบบไว</button>
             <button id="draw-speed-suspense-games" type="button" onclick="App.setDrawSpeed('suspense')" class="speed-pill-btn active-suspense"><i class="fa-solid fa-fire mr-1"></i>แบบลุ้น</button>
           </div>
+          <button type="button" onclick="Games.clearRoom()" class="btn-secondary-festive px-3.5 py-2 rounded-full text-xs font-bold">🧹 <span>เคลียร์ห้อง</span></button>
           <button type="button" id="btn-games-back-menu" onclick="Games.open('menu')" class="hidden btn-secondary-festive px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5">
             <i class="fa-solid fa-grip text-[#F4C44E]"></i><span>เลือกเกมอื่น</span>
           </button>
@@ -4059,6 +4060,28 @@ body::after{height:7px!important;background-image:linear-gradient(90deg,#F9B4CE,
           const nextReady = !Boolean(me.ready);
           await CloudSync.saveGamePlayer(gameKey, this.playerId, { ready: nextReady }, true);
           SoundEngine.playTick(nextReady ? 'C6' : 'G4');
+        },
+
+        async clearRoom() {
+          const inGame = ALL_GAMES.includes(this.active);
+          const keys = inGame ? [this.active] : ALL_GAMES;
+          if (!confirm(inGame ? 'เคลียร์ห้องเกมนี้? ผู้เล่นทุกคนจะถูกนำออก' : 'เคลียร์ห้องทั้ง 5 เกม? ผู้เล่นทุกคนจะถูกนำออก')) return;
+          try {
+            for (const gk of keys) {
+              let ids = Object.keys(CloudSync.readLocalGame(CloudSync.roomCode, gk).players || {});
+              if (CloudSync.db) {
+                const snap = await CloudSync.db.collection('rooms').doc(CloudSync.roomCode).collection('games').doc(gk).collection('players').get();
+                ids = snap.docs.map((d) => d.id);
+              }
+              for (const id of ids) await CloudSync.removeGamePlayer(gk, id);
+              await CloudSync.saveGameState(gk, {}, false);
+            }
+            this.joinFormOpen = false;
+            showToast('เคลียร์ห้องเรียบร้อยแล้ว', 'success');
+          } catch (err) {
+            console.warn('clearRoom error:', err);
+            showToast('เคลียร์ห้องไม่สำเร็จ ลองใหม่อีกครั้ง', 'warn');
+          }
         },
 
         async leaveLobby(gameKey) {
@@ -6955,6 +6978,12 @@ body::after{height:7px!important;background-image:linear-gradient(90deg,#F9B4CE,
 <script>
 (() => {
   const test = new URLSearchParams(location.search).get('test') === 'newyear';
+  if (test) {
+    // ลบ ?test ออกจากลิงก์ เพื่อให้รีเฟรชแล้วไม่เล่นซ้ำ
+    const u = new URL(location.href);
+    u.searchParams.delete('test');
+    history.replaceState(null, '', u);
+  }
   const midnight = test ? Date.now() + 10000 : Date.parse('2027-01-01T00:00:00+07:00');
   const start = midnight - 5 * 60000, end = midnight + 30 * 60000;
   const $ = (id) => document.getElementById(id);
