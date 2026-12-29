@@ -7001,5 +7001,28 @@ img,canvas{max-width:100%}
   setInterval(tick, 200);
 })();
 </script>
+<style>
+#qr-container{cursor:zoom-in}
+#qr-zoom{position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#140721;cursor:zoom-out;color:#FFF5F9;text-align:center}
+#qr-zoom.on{display:flex}
+#qr-zoom img{width:min(90vw,80vh);height:min(90vw,80vh);padding:3vmin;background:#fff;border:4px solid #F4C44E;border-radius:20px;image-rendering:pixelated;box-sizing:border-box}
+</style>
+<div id="qr-zoom"><img alt="QR Code สำหรับเขียนคำอวยพร"><div>สแกนเพื่อเขียนคำอวยพร · แตะที่ใดก็ได้เพื่อปิด</div></div>
+<script>
+(() => {
+  const zoom = document.getElementById('qr-zoom');
+  document.addEventListener('click', (e) => {
+    const box = e.target.closest('#qr-container');
+    if (!box) return;
+    const canvas = box.querySelector('canvas'), img = box.querySelector('img');
+    const src = canvas ? canvas.toDataURL('image/png') : img && img.src;
+    if (!src) return;
+    zoom.querySelector('img').src = src;
+    zoom.classList.add('on');
+  });
+  zoom.onclick = () => zoom.classList.remove('on');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+})();
+</script>
 </body>
 </html>
