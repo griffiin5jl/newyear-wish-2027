@@ -34,6 +34,17 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== วาง Firebase Config ของคุณตรงนี้ (จำเป็น ถ้าจะให้เพื่อนส่งจากเครื่องอื่นได้) =====
+window.__firebase_config = {
+  apiKey: "AIzaSyDcgmN4B3MwtINrM4SWuDwHpDPVJ35T6X8",
+  authDomain: "newyear-wish-2027.firebaseapp.com",
+  projectId: "newyear-wish-2027",
+  storageBucket: "newyear-wish-2027.firebasestorage.app",
+  messagingSenderId: "1008503837729",
+  appId: "1:1008503837729:web:fa54f98f70db9b03babf60"
+};
+</script>
 
   <!-- Font Awesome 6 Free Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
@@ -957,6 +968,29 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(244, 196, 78, 0.45); border-radius: 999px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(244, 196, 78, 0.72); }
   </style>
+<style id="seven-color-theme">
+/* 7 สี: ชมพูพาสเทล แดงเลือดนก ฟ้า+ทอง ม่วงดำ แดง น้ำตาล+ชมพูเข้ม ฟ้าพาสเทล */
+body::before{background:
+ radial-gradient(ellipse 55% 40% at 0% 0%,rgba(249,180,206,.55),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 100% 0%,rgba(189,224,254,.50),transparent 70%),
+ radial-gradient(ellipse 40% 30% at 50% 0%,rgba(244,196,78,.32),transparent 70%),
+ radial-gradient(ellipse 45% 40% at 0% 55%,rgba(122,12,29,.75),transparent 70%),
+ radial-gradient(ellipse 45% 40% at 100% 50%,rgba(76,201,240,.34),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 8% 100%,rgba(109,59,38,.80),transparent 70%),
+ radial-gradient(ellipse 45% 35% at 55% 100%,rgba(239,35,60,.45),transparent 70%),
+ radial-gradient(ellipse 50% 40% at 100% 100%,rgba(194,24,91,.65),transparent 70%),
+ #140721}
+body::after{content:'';position:fixed;left:0;right:0;top:0;height:7px;z-index:60;pointer-events:none;
+ background:linear-gradient(90deg,#F9B4CE 0 14.3%,#7A0C1D 0 28.6%,#4CC9F0 0 36%,#F4C44E 0 42.9%,#2A0F45 0 57.2%,#EF233C 0 71.5%,#6D3B26 0 78.6%,#C2185B 0 85.8%,#BDE0FE 0)}
+#view-main .glass-card{border:2px solid transparent!important;box-shadow:0 14px 34px rgba(10,2,20,.45),inset 0 1px 0 rgba(255,255,255,.18)!important}
+#view-main aside.glass-card{background:linear-gradient(165deg,rgba(150,70,105,.95),rgba(60,16,52,.96) 45%,rgba(31,12,51,.96)) padding-box,linear-gradient(160deg,#F9B4CE,#C2185B,#BDE0FE) border-box!important}
+#view-main .glass-card.flex-wrap{background:linear-gradient(110deg,#4F0613,#7A0C1D 55%,#2A0F45) padding-box,linear-gradient(90deg,#F4C44E,#EF233C,#F9B4CE,#4CC9F0) border-box!important}
+#view-main .glass-card:has(#qr-container){background:linear-gradient(170deg,#12587A,#1F0C33 60%,#4B2A12) padding-box,linear-gradient(160deg,#4CC9F0,#F4C44E) border-box!important}
+#view-main .glass-card:has(#latest-opened-card){background:linear-gradient(165deg,#6D3B26,#4A1430 55%,#8E1248) padding-box,linear-gradient(160deg,#BDE0FE,#C2185B,#F4C44E) border-box!important}
+#tree-stage-card:not(.stage-theme-pastel){background:radial-gradient(circle at 50% 42%,#4A1C70,#1F0C33 55%,#0C0314)!important;border:3px solid transparent!important;
+ box-shadow:0 0 0 2px #F4C44E,0 0 0 6px #7A0C1D,0 0 0 8px #BDE0FE,0 18px 40px rgba(0,0,0,.5)!important;margin:6px}
+#btn-draw{background:linear-gradient(90deg,#7A0C1D,#EF233C 35%,#C2185B 70%,#7A0C1D)!important;border:3px solid #F4C44E!important;box-shadow:0 0 0 3px #F9B4CE,0 10px 28px rgba(239,35,60,.45)!important}
+</style>
 </head>
 <body class="relative antialiased selection:bg-[#C2185B] selection:text-[#FFD6E6]">
 
@@ -3646,7 +3680,8 @@
               this.pedestalRimMat?.color.setHex(0xBDE0FE);
               this.starLight?.color.setHex(0xBDE0FE);
             } else {
-              this.tiers.forEach((m, i) => { m.color.setHex(i % 2 === 0 ? 0x7A0C1D : 0x6D3B26); m.emissive.setHex(i % 2 === 0 ? 0x4F0613 : 0x4B2112); m.emissiveIntensity = 0.24; });
+              const seven = [0xF9B4CE, 0x9E1027, 0x4CC9F0, 0x4A1C70, 0xEF233C, 0xC2185B, 0xBDE0FE, 0x8A4B30, 0xF4C44E];
+          this.tiers.forEach((m, i) => { const c = seven[i % seven.length]; m.color.setHex(c); m.emissive.setHex(c); m.emissiveIntensity = 0.18; });
               this.pedestalRimMat?.color.setHex(0xF4C44E);
               this.starLight?.color.setHex(0xF4C44E);
             }
